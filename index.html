@@ -2468,7 +2468,7 @@ window.fetch=async function(u,o){const s=String(u&&u.url||u);
 <section class="kpis" id="kpis" aria-label="Indicadores clave"></section>
 
 <div class="grid">
-  <div class="card s8"><div class="chead"><div><h2>① Costo acumulado de reparación por equipo</h2><div class="hint">Ranking de equipos por costo total, desglosado por tipo de costo · clic en una barra para ver el detalle del equipo</div></div>
+  <div class="card s8"><div class="chead"><div><h2>① Costo de reparación por equipo en sus OT</h2><div class="hint">Ranking de equipos por el costo dentro del período activo de sus OT, desglosado por tipo de costo · clic en una barra para ver el detalle del equipo</div></div>
     <div class="seg" id="seg1"><button class="on" data-n="15" type="button">Top 15</button><button data-n="30" type="button">Top 30</button><button data-n="999" type="button">Todos</button></div></div>
     <div class="lgd" id="lgd1"></div>
     <div class="c1wrap"><div class="chartbox" id="c1box"><canvas id="c1"></canvas></div></div>
@@ -2547,7 +2547,10 @@ let D=[],EQM={},OTS={},META={},minD,maxD,TOTAL_EQ=0,COT=0,LAST=null;
 let DALL=[],OTS0={},OTF=(window.__segKey==='rv'&&window.parent!==window)?{pending:true,eqs:new Set(),info:{},n:0,eqN:0,tags:[]}:null;
 function linkData(){
   if(!OTF){D=DALL;OTS=OTS0;}
-  else{D=DALL.filter(r=>OTF.eqs.has(String(r.eq).trim()));
+  else{const hoy=new Date();hoy.setHours(23,59,59,999);
+    /* cada ítem cuenta solo si su fecha cae dentro del período activo de una OT filtrada de su equipo (inicio → cierre, o hoy si sigue abierta) */
+    D=DALL.filter(r=>{const i=OTF.info[String(r.eq).trim()];if(!i)return false;const t=+r.fe;
+      return (i.ots||[]).some(o=>o.ini!=null&&t>=o.ini&&t<=(o.cie!=null?o.cie:+hoy));});
     const o={};OTF.eqs.forEach(k=>{o[k]=(OTF.info[k]&&OTF.info[k].ots)||[];});OTS=o;
     D.forEach(r=>{const i=OTF.info[String(r.eq).trim()];if(i&&r.tipo==='Sin identificar'){r.tipo=i.tipo||r.tipo;r.marca=r.marca||i.marca||'';r.modelo=r.modelo||i.modelo||'';}});}
   const src=D.length?D:DALL;if(src.length){minD=new Date(Math.min(...src.map(r=>r.fe)));maxD=new Date(Math.max(...src.map(r=>r.fe)));}
@@ -2557,7 +2560,7 @@ function renderLink(){const b=document.getElementById('linkBan');if(!b)return;
   if(!OTF){b.hidden=true;return;}b.hidden=false;
   if(OTF.pending){b.innerHTML='<span class="lk-ico">⟳</span><div>Esperando la selección de la pestaña <b>Órdenes de trabajo</b>…</div>';return;}
   const conCosto=new Set(D.map(r=>r.eq)).size;
-  b.innerHTML=`<span class="lk-ico">🔗</span><div><div>Calculado solo sobre las <b>${fmt0(OTF.n)} OT</b> filtradas en <b>Órdenes de trabajo</b> (${fmt0(OTF.eqN)} ${OTF.eqN===1?'equipo':'equipos'}) · <b>${fmt0(conCosto)}</b> ${conCosto===1?'equipo tiene':'equipos tienen'} reparaciones valorizadas.</div>`+
+  b.innerHTML=`<span class="lk-ico">🔗</span><div><div>Calculado solo sobre las <b>${fmt0(OTF.n)} OT</b> filtradas en <b>Órdenes de trabajo</b> (${fmt0(OTF.eqN)} ${OTF.eqN===1?'equipo':'equipos'}) · <b>${fmt0(conCosto)}</b> ${conCosto===1?'equipo tiene':'equipos tienen'} reparaciones valorizadas dentro del período activo de sus OT (de la fecha de inicio a la de cierre, o hasta hoy si siguen abiertas).</div>`+
    `<div class="lk-sub">${OTF.tags.length?'Filtros de OT activos: '+OTF.tags.map(t=>`<span class="lk-tag">${esc(t)}</span>`).join(' '):'Sin filtros en Órdenes de trabajo: se incluyen todas sus OT.'}</div></div>`+
    `<button class="btn" type="button" id="lkGo">Cambiar filtros de OT</button>`;
   const g=document.getElementById('lkGo');if(g)g.onclick=()=>{try{parent.__goTab('ordenes');}catch(e){}};}
@@ -2676,7 +2679,7 @@ function renderKPIs(d,E){
   const val=d.filter(r=>!r.sv).length;
   const catT={};CATS.forEach(k=>catT[k]=sum(d.filter(r=>r.c===k).map(V)));
   const defs=[
-   {k:'money',l:'Costo total de reparación',v:short(T),s:`${money(T)} · ${fmt0(d.length)} ítems`,mini:spark(cum,C('accent'))},
+   {k:'money',l:'Costo de reparación en OT',v:short(T),s:`${money(T)} · ${fmt0(d.length)} ítems · costo por día`,mini:spark(ds.map(k=>daily[k]||0),C('accent'))},
    {k:'truck',l:'Equipos con costo',v:fmt0(ne),s:`de ${fmt0(OTF&&!OTF.pending?OTF.eqN:TOTAL_EQ)} ${OTF&&!OTF.pending?'equipos con OT filtradas':'equipos del archivo'} · ${fmt0(E.filter(x=>x.t>0).length)} con importe mayor a cero`,mini:stackbar(catT,T)},
    {k:'avg',l:'Costo promedio por equipo',v:ne?short(T/ne):'—',s:ne?`Mediana ${short(median(E.map(x=>x.t)))} · la mitad de los equipos gasta menos que eso`:'Sin datos'},
    {k:'pie',l:'Concentración Top 5',v:ne?pct(p5):'—',s:ne?`Los 5 equipos más caros suman ${short(top5)}`:'Sin datos',cls:p5>=60?'bad':p5>=40?'warn':'',
@@ -2712,7 +2715,7 @@ function render1(E){
     scales:{x:{stacked:true,beginAtZero:true,grid:{color:C('line')},border:{display:false},ticks:{color:C('muted'),callback:v=>short(v),maxTicksLimit:6}},
       y:{stacked:true,grid:{display:false},border:{display:false},ticks:{color:C('fg'),font:{size:11.5,weight:'500'},autoSkip:false}}}});
   const rest=E.length-rows.length;
-  $('c1note').textContent=E.length?`Se muestran ${fmt0(rows.length)} de ${fmt0(E.length)} equipos`+(rest>0?` · los ${fmt0(rest)} restantes suman ${short(sum(E.slice(N1).map(x=>x.t)))} (${fmt1(sum(E.slice(N1).map(x=>x.p)))} %)`:'')+'. El número a la derecha es el costo acumulado del equipo y su peso sobre el total.':'Sin datos para estos filtros.';
+  $('c1note').textContent=E.length?`Se muestran ${fmt0(rows.length)} de ${fmt0(E.length)} equipos`+(rest>0?` · los ${fmt0(rest)} restantes suman ${short(sum(E.slice(N1).map(x=>x.t)))} (${fmt1(sum(E.slice(N1).map(x=>x.p)))} %)`:'')+'. El número a la derecha es el costo del equipo durante sus OT y su peso sobre el total.':'Sin datos para estos filtros.';
 }
 function renderTop5(E){
   const t=E.slice(0,5);
@@ -2785,7 +2788,7 @@ function renderInsights(d,E){
   $('alerts').innerHTML=A.map(([c,i,t])=>`<div class="alert ${c}"><svg viewBox="0 0 24 24">${ICON[i]}</svg><div>${t}</div></div>`).join('');
 
   const R=[];
-  if(e1)R.push(`Revisar el caso del equipo <b>${esc(e1.eq)}</b>: con ${short(e1.t)} acumulados, evaluar si la reparación sigue siendo conveniente frente al valor del equipo.`);
+  if(e1)R.push(`Revisar el caso del equipo <b>${esc(e1.eq)}</b>: con ${short(e1.t)} en sus OT, evaluar si la reparación sigue siendo conveniente frente al valor del equipo.`);
   if(psv.length&&VHMETA.origen!=='drive')R.push('Sincronizar la tabla de valores hora/hombre desde Google Drive (botón ⟳) para valorizar la mano de obra.');else if(psv.length)R.push(`Agregar a la tabla de valores hora/hombre ${[...new Set(psv.map(r=>r.d))].length===1?'al operario <b>'+esc(psv[0].d)+'</b>':'a los operarios que faltan'} para valorizar sus ${fmt0(sum(psv.map(r=>r.q)))} h.`);
   const rep=E.filter(x=>x.n>=20).sort((a,b)=>b.n-a.n)[0];if(rep&&R.length<3)R.push(`Analizar el consumo del equipo <b>${esc(rep.eq)}</b>: ${rep.n} ítems en el período, señal de fallas repetidas.`);
   if(R.length<3&&big.length)R.push('Negociar precio o buscar alternativas para los ítems de mayor importe antes de la próxima compra.');
@@ -2814,9 +2817,9 @@ function openDetail(eq){
   const d=sel().filter(r=>r.eq===eq);const all=byEq(sel());const x=all.find(o=>o.eq===eq);if(!x)return;
   const its=[...d].sort((a,b)=>V(b)-V(a)),ots=OTS[eq]||[],m=EQM[eq]||{};
   $('overlay').innerHTML=`<div class="scrim" id="scrim"></div><aside class="drawer" role="dialog" aria-label="Detalle del equipo ${esc(eq)}"><div class="chead"><div><h3>Equipo ${esc(eq)}</h3><div class="hint">${esc(eqSub(x))}${m.a?' · año '+m.a:''}${m.p?' · '+esc(m.p):''}</div></div><button class="btn" id="xd" type="button">Cerrar ✕</button></div>
-   <div class="dk"><div><b class="num">${short(x.t)}</b><span>Costo acumulado</span></div><div><b class="num">#${x.rk} · ${fmt1(x.p)} %</b><span>Posición y peso en el total</span></div><div><b class="num">${x.n}</b><span>Ítems valorizados${x.sv?` (${x.sv} en $ 0)`:''}</span></div></div>
+   <div class="dk"><div><b class="num">${short(x.t)}</b><span>Costo en sus OT</span></div><div><b class="num">#${x.rk} · ${fmt1(x.p)} %</b><span>Posición y peso en el total</span></div><div><b class="num">${x.n}</b><span>Ítems valorizados${x.sv?` (${x.sv} en $ 0)`:''}</span></div></div>
    <div class="sechead" style="margin-top:0">Costo por tipo</div><div class="brows">${CATS.filter(k=>x.cat[k]>0||d.some(r=>r.c===k)).map(k=>`<div class="brow"><div class="bl"><span class="ctag"><i style="background:var(--${CCOL[k]})"></i>${k}</span><span class="num"><b>${money(x.cat[k])}</b> · ${fmt0(x.t?x.cat[k]/x.t*100:0)} %</span></div><div class="track"><div class="fill" style="width:${x.t?x.cat[k]/x.t*100:0}%;background:var(--${CCOL[k]})"></div></div></div>`).join('')}</div>
-   <div class="sechead">${OTF&&!OTF.pending?'OT vinculadas (filtradas en Órdenes de trabajo)':'OT del grupo abiertas o cerradas en el período'}</div>${ots.length?`<div style="display:flex;flex-wrap:wrap;gap:8px">${ots.map(o=>`<span class="badge ${ESTB[o.est]}"><i></i>OT ${otLink(o.ot)} · ${ESTADO[o.est]} · ${esc(o.sis)}</span>`).join('')}</div>`:'<div class="legend-note" style="margin-top:0">No hay OT del grupo para este equipo en el período.</div>'}
+   <div class="sechead">${OTF&&!OTF.pending?'OT vinculadas (filtradas en Órdenes de trabajo)':'OT del grupo abiertas o cerradas en el período'}</div>${ots.length?`<div style="display:flex;flex-wrap:wrap;gap:8px">${ots.map(o=>`<span class="badge ${ESTB[o.est]}"><i></i>OT ${otLink(o.ot)} · ${ESTADO[o.est]} · ${esc(o.sis)}${o.ini?' · '+fd(typeof o.ini==='number'?new Date(o.ini):pd(o.ini))+' → '+(o.cie?fd(typeof o.cie==='number'?new Date(o.cie):pd(o.cie)):'hoy'):''}</span>`).join('')}</div>`:'<div class="legend-note" style="margin-top:0">No hay OT del grupo para este equipo en el período.</div>'}
    <div class="sechead">Ítems valorizados (${its.length})</div>
    <table class="dtab"><thead><tr><th>Detalle</th><th class="r">Cant.</th><th class="r">Importe</th></tr></thead><tbody>${its.map(r=>`<tr><td>${esc(r.d)}<div class="dd"><span class="ctag"><i style="background:var(--${CCOL[r.c]})"></i>${r.c}</span> · ${fd(r.fe)}${r.n?' · '+esc(r.n):''}</div></td><td class="r num">${fmt1(r.q)}</td><td class="r num">${r.sv?'<span class="badge warn">$ 0</span>':money(V(r))}</td></tr>`).join('')}</tbody></table></aside>`;
   $('scrim').onclick=closeDetail;$('xd').onclick=closeDetail;$('xd').focus();}
@@ -6615,6 +6618,7 @@ window.fetch=async function(u,o){const s=String(u&&u.url||u);
 
   <section class="filters" aria-label="Filtros">
     <div class="frow">
+      <div class="fgroup"><span class="flabel">Período</span><select id="f-per" aria-label="Período"></select></div>
       <div class="fgroup"><span class="flabel">Fecha del parte</span>
         <div class="dates"><input type="date" id="from" aria-label="Desde"> a <input type="date" id="to" aria-label="Hasta"></div></div>
       <div class="fgroup"><span class="flabel">Personal contabilizado</span><div class="chips" id="f-grp"><button class="chip" type="button" data-grp="1" aria-pressed="true" title="AGUIRRE C. F., BORDENAVE, SAIQUITA, ZOTELO, NUÑEZ, AGUIRRE R. A. y ACOSTA">Equipo seleccionado · 7</button><button class="chip" type="button" data-grp="0" aria-pressed="false">Todo el plantel</button></div></div>
@@ -7091,7 +7095,31 @@ async function startDrive(){
 $('#syncbtn').addEventListener('click',()=>checkNow());
 syncUI();startDrive();
 @@SC@@script>
-<script>
+<script>(function(){
+  const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  const meses=()=>[...new Set(DAYS.map(d=>d.slice(0,7)))].sort();
+  /* por defecto: el mes en curso (o el último mes con partes, si el actual todavía no tiene) */
+  const perDefault=()=>{const ms=meses(),cur=iso(new Date()).slice(0,7);return 'm:'+(ms.includes(cur)?cur:(ms[ms.length-1]||cur));};
+  function perRange(p){
+    if(p.startsWith('m:')){const m=p.slice(2),[y,mo]=m.split('-').map(Number);return [m+'-01',m+'-'+pad(new Date(y,mo,0).getDate())];}
+    if(p==='u7'||p==='u30'){const end=DAYS[DAYS.length-1]||iso(new Date()),d=new Date(end+'T00:00:00');d.setDate(d.getDate()-(p==='u7'?6:29));return [iso(d),end];}
+    if(p==='todo')return ['',''];return null;}
+  const sel=document.getElementById('f-per');
+  function syncPer(){let v='custom';for(const o of sel.options){const r=perRange(o.value);if(r&&r[0]===(F.from||'')&&r[1]===(F.to||'')){v=o.value;break;}}sel.value=v;}
+  function buildPer(){const ms=meses().reverse();
+    sel.innerHTML=ms.map(m=>{const[y,mo]=m.split('-').map(Number);return `<option value="m:${m}">${MES[mo-1][0].toUpperCase()+MES[mo-1].slice(1)} ${y}</option>`;}).join('')+
+      '<option value="u7">Últimos 7 días</option><option value="u30">Últimos 30 días</option><option value="todo">Todo el período</option><option value="custom">Personalizado (fechas)</option>';
+    syncPer();}
+  function setPer(p){const r=perRange(p);if(!r)return;F.from=r[0];F.to=r[1];document.getElementById('from').value=r[0];document.getElementById('to').value=r[1];syncPer();}
+  sel.addEventListener('change',()=>{if(sel.value==='custom'){document.getElementById('from').focus();return;}setPer(sel.value);render();});
+  ['from','to'].forEach(id=>document.getElementById(id).addEventListener('change',syncPer));
+  document.getElementById('clear').addEventListener('click',()=>{setPer(perDefault());render();});
+  const _bf=window.buildFilters;if(typeof _bf==='function')window.buildFilters=function(){const x=_bf.apply(this,arguments);buildPer();return x;};
+  const _r=window.render;if(typeof _r==='function')window.render=function(){const x=_r.apply(this,arguments);syncPer();return x;};
+  const _ap=window.apply;if(typeof _ap==='function')window.apply=function(rows,src,persist,keep){const x=_ap.apply(this,arguments);if(!keep){setPer(perDefault());render();}return x;};
+  buildPer();if(!F.from&&!F.to){setPer(perDefault());render();}
+})();@@SC@@script><script>
 (function(){
 function calc(){
   /* página de inicio: últimas 2 semanas con datos */
