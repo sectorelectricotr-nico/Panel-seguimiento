@@ -4096,6 +4096,7 @@ a.ch-btn{text-decoration:none;display:inline-flex;align-items:center}
 :root{--c-rec:#7A4FA8;--c-rec-soft:#F1EAF8}:root[data-theme="dark"]{--c-rec:#B995E0;--c-rec-soft:#2A2236}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-rec:#B995E0;--c-rec-soft:#2A2236}}
 .cal-chip.cal-vac{--tone:#1F8A6E;background:#E2F4EE;border-left-style:solid;font-weight:600}
+.cal-chip.cal-vac.fin{background:transparent;border:1px dashed #1F8A6E;border-left:3px solid #1F8A6E}
 :root[data-theme="dark"] .cal-chip.cal-vac{background:#173329}
 .ch-legend .vac-l{display:inline-flex;align-items:center;gap:4px}
 .vac-n{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:999px;background:#1F8A6E;color:#fff;font-size:11px;font-weight:700;vertical-align:1px}
@@ -4117,6 +4118,9 @@ a.ch-btn{text-decoration:none;display:inline-flex;align-items:center}
 .vest.curso{background:#1F8A6E;color:#fff}.vest.a7{background:var(--bad-soft);color:var(--bad)}.vest.a15{background:var(--warn-soft);color:var(--warn)}.vest.prox{background:var(--accent-soft);color:var(--accent)}
 .vrev{display:block;font-size:11px;color:var(--warn);margin-top:2px}
 .dlg-vac .vsrc{font-size:12px;color:var(--muted)}.dlg-vac .vsrc.err{color:var(--bad)}
+.vexc{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:6px;border-radius:50%;background:var(--bad);color:#fff;font-size:11px;font-weight:800;line-height:1;vertical-align:1px;cursor:help}
+.dlg-vac td.vnota{font-size:12.5px;color:var(--fg2,var(--fg));max-width:220px}
+.cal-chip.cal-vac .vexc{width:14px;height:14px;font-size:10px;margin-left:4px}
 .tk-edbtn{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:11.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid transparent;border-radius:8px;padding:2px 8px;cursor:pointer}.tk-edbtn:hover{border-color:var(--accent2)}.tk-edbtn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"></head>
@@ -4228,7 +4232,7 @@ window.fetch=async function(u,o){const s=String(u&&u.url||u);
       <div class="meta">Cada barra va de la fecha de solicitud a la de finalización estimada; si no tiene fecha de finalización, llega punteada hasta hoy.</div></div>
       <div class="lt-ctrl">
         <label>Agrupar por<select class="cal-mes" id="lt-grupo"><option value="estado">Estado</option><option value="prioridad">Prioridad</option><option value="responsable">Responsable</option><option value="obra">Obra</option></select></label>
-        <label>Período<select class="cal-mes" id="lt-rango"><option value="todo">Todo</option><option value="6">Últimos 6 meses</option><option value="3">Últimos 3 meses</option><option value="mes">Mes</option><option value="semana">Semana</option></select></label>
+        <label>Período<select class="cal-mes" id="lt-rango" autocomplete="off"><option value="todo">Todo</option><option value="6">Últimos 6 meses</option><option value="3">Últimos 3 meses</option><option value="mes" selected>Mes</option><option value="semana">Semana</option></select></label>
         <div class="lt-nav" id="lt-nav" hidden><button type="button" class="ch-btn" id="lt-prev" aria-label="Período anterior">‹</button><span class="lt-per" id="lt-per"></span><button type="button" class="ch-btn" id="lt-next" aria-label="Período siguiente">›</button><button type="button" class="ch-btn" id="lt-hoy">Hoy</button></div>
         <label class="lt-chk"><input type="checkbox" id="lt-listas"> Incluir tareas listas</label>
       </div>
@@ -4241,7 +4245,7 @@ window.fetch=async function(u,o){const s=String(u&&u.url||u);
   <section class="card" id="calendario">
     <div class="ot-head">
       <div><h2 class="ot-h"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>Calendario de finalización</h2>
-      <div class="meta">Cada tarea aparece en su fecha estimada de finalización (columna FECHA DE CUMPLIMIENTO), cada recordatorio en su fecha y las vacaciones del personal en cada día de su período. Las fechas de las tareas se cambian desde su tarjeta; los recordatorios se abren al tocarlos.</div></div>
+      <div class="meta">Cada tarea aparece en su fecha estimada de finalización (columna FECHA DE CUMPLIMIENTO), cada recordatorio en su fecha y las vacaciones del personal en su día de inicio y de fin. Las fechas de las tareas se cambian desde su tarjeta; los recordatorios se abren al tocarlos.</div></div>
       <div class="cal-nav">
         <button type="button" class="ch-btn" id="cal-prev" aria-label="Mes anterior">‹</button>
         <select class="cal-mes" id="cal-mes" aria-label="Mes"></select>
@@ -4748,7 +4752,7 @@ function graficoOT(rows) {
 
 
 // ---------- Línea de tiempo de todas las tareas ----------
-const LT = {grupo: 'estado', rango: 'todo', listas: false, desp: 0};
+const LT = {grupo: 'estado', rango: 'mes', listas: false, desp: 0};   // arranca en el mes en curso
 function lineaTiempo(rows) {
   const box = $('chart-lt'); box.replaceChildren();
   const hoyD = new Date(hoy + 'T00:00:00Z');
@@ -4874,12 +4878,15 @@ try { CAL_VAC = localStorage.getItem('chediack_cal_vacaciones') !== '0'; } catch
 try { VACL = (parent.__vacAll || []).slice(); VACMETA = parent.__vacMeta || {}; } catch (e) {}
 const corto = (n) => { const a = String(n || '').split(','), ap = (a[0] || '').trim().toLowerCase().replace(/(^|\s)\S/g, (m) => m.toUpperCase()), no = (a[1] || '').trim().split(/\s+/)[0] || ''; return ap + (no ? ' ' + no[0].toUpperCase() + '.' : ''); };
 function calVacDias() { const M = new Map(); if (!CAL_VAC) return M;
-  for (const v of VACL) { if (!v.desde || !v.fin) continue; let d = new Date(v.desde + 'T00:00:00Z'); const f = new Date(v.fin + 'T00:00:00Z'); let i = 0;
-    while (d <= f && i++ < 400) { const k = d.toISOString().slice(0, 10); (M.get(k) || M.set(k, []).get(k)).push(v); d.setUTCDate(d.getUTCDate() + 1); } }
+  // Solo el día de inicio y el día de fin de cada período
+  const add = (k, tipo, v) => { const o = M.get(k) || M.set(k, { ini: [], fin: [] }).get(k); o[tipo].push(v); };
+  for (const v of VACL) { if (!v.desde || !v.fin) continue; add(v.desde, 'ini', v); if (v.fin !== v.desde) add(v.fin, 'fin', v); else add(v.fin, 'fin', v); }
   return M; }
-function chipVac(t) { const b = el('button', 'cal-chip cal-vac'); b.type = 'button';
-  b.title = 'Vacaciones\n' + t.lista.map((v) => `${v.n} · del ${v.desde.split('-').reverse().join('/')} al ${v.fin.split('-').reverse().join('/')}`).join('\n');
-  b.append(el('span', null, '🌴 ' + t.lista.map((v) => corto(v.n)).join(', ')));
+function chipVac(t) { const ini = t.tipo === 'ini', b = el('button', 'cal-chip cal-vac' + (ini ? '' : ' fin')); b.type = 'button';
+  b.title = (ini ? 'Comienzan las vacaciones' : 'Último día de vacaciones') + '\n' + t.lista.map((v) => `${v.n} · del ${v.desde.split('-').reverse().join('/')} al ${v.fin.split('-').reverse().join('/')} (${v.dias} días)${v.notas ? ' · ⚠ ' + v.notas : ''}`).join('\n');
+  const sp = el('span', null, ini ? '🌴 Inicio: ' : '🏁 Fin: ');
+  t.lista.forEach((v, i) => { if (i) sp.append(', '); sp.append(corto(v.n)); if (v.notas) { const x = el('span', 'vexc', '!'); x.title = 'Notas: ' + v.notas; sp.append(x); } });
+  b.append(sp);
   b.onclick = () => abrirVac(t.lista.length === 1 ? (t.lista[0].leg || t.lista[0].n) : '');
   return b; }
 window.__tkVac = (l, m) => { VACL = (l || []).slice(); VACMETA = m || {}; try { calendario(filtrar(actuales())); } catch (e) {} vacBadge(); if (document.getElementById('dlg-vac') && document.getElementById('dlg-vac').open) pintarVac(); };
@@ -4909,7 +4916,7 @@ function calendario(rows) {
   recs.forEach((r) => { const l = porDia.get(r.fecha) || []; l.unshift(r); porDia.set(r.fecha, l); });
   // Vacaciones del personal: un chip por día con todas las personas que están de vacaciones
   const vacDias = calVacDias();
-  vacDias.forEach((lista, dia) => { const l = porDia.get(dia) || []; l.unshift({ _vac: true, dia, lista }); porDia.set(dia, l); });
+  vacDias.forEach((o, dia) => { const l = porDia.get(dia) || []; if (o.fin.length) l.unshift({ _vac: true, dia, tipo: 'fin', lista: o.fin }); if (o.ini.length) l.unshift({ _vac: true, dia, tipo: 'ini', lista: o.ini }); porDia.set(dia, l); });
   // Selector de meses: los que tienen tareas o recordatorios, el actual y el elegido
   const meses = [...new Set([...conFecha.map((t) => t.cumplimiento_iso.slice(0, 7)), ...recs.map((r) => r.fecha.slice(0, 7)), ...[...vacDias.keys()].map((d) => d.slice(0, 7)), hoy.slice(0, 7), calMes])].sort();
   const cuenta = d3.rollup(conFecha, (v) => v.length, (t) => t.cumplimiento_iso.slice(0, 7));
@@ -5362,8 +5369,8 @@ sincronizarDrive(false); programarDrive();
   const dlg=document.createElement('dialog');dlg.id='dlg-vac';dlg.className='dlg dlg-vac';dlg.setAttribute('aria-labelledby','vac-t');
   dlg.innerHTML=`<form method="dialog"><header><h2 id="vac-t">Registro de vacaciones</h2><p class="vsrc" id="vac-src"></p></header>
     <div class="vhead" id="vac-kpis"></div>
-    <div class="vtools"><input type="search" id="vac-q" placeholder="Buscar por nombre o legajo" aria-label="Buscar"><label><input type="checkbox" id="vac-pas"> Mostrar finalizadas</label><span class="hint">Aviso automático 15 días y 7 días antes del comienzo.</span></div>
-    <div class="vwrap"><table><thead><tr><th>Legajo</th><th>Apellido y nombres</th><th class="num">Días</th><th>Desde</th><th>Hasta</th><th>Estado</th></tr></thead><tbody id="vac-tb"></tbody></table></div>
+    <div class="vtools"><input type="search" id="vac-q" placeholder="Buscar por nombre, legajo o nota" aria-label="Buscar"><label><input type="checkbox" id="vac-pas"> Mostrar finalizadas</label><span class="hint">Aviso automático 15 días y 7 días antes del comienzo.</span></div>
+    <div class="vwrap"><table><thead><tr><th>Legajo</th><th>Apellido y nombres</th><th class="num">Días</th><th>Desde</th><th>Hasta</th><th>Estado</th><th>Notas</th></tr></thead><tbody id="vac-tb"></tbody></table></div>
     <footer><button type="button" class="ch-btn" id="vac-sync">Actualizar desde Drive</button><button type="submit" class="ch-btn primary">Cerrar</button></footer></form>`;
   document.body.appendChild(dlg);
   let MARCA='';
@@ -5380,12 +5387,12 @@ sincronizarDrive(false); programarDrive();
     const cur=L.filter(x=>x.e.c==='curso').length,p15=L.filter(x=>x.e.c==='a7'||x.e.c==='a15').length,prox=L.filter(x=>x.e.o===1).length,dias=VACL.reduce((s,v)=>s+(+v.dias||0),0);
     document.getElementById('vac-kpis').innerHTML=`<div class="vk${cur?' on':''}"><b>${cur}</b><span>De vacaciones hoy</span></div><div class="vk"><b>${p15}</b><span>Salen en 15 días</span></div><div class="vk"><b>${prox}</b><span>Próximos períodos</span></div><div class="vk"><b>${VACL.length}</b><span>Personas · ${dias} días en total</span></div>`;
     const tb=document.getElementById('vac-tb');tb.replaceChildren();
-    const F=L.filter(x=>(pas||x.e.c!=='pasada')&&(!q||(x.v.n+' '+x.v.leg).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q))).sort((a,b)=>a.e.o-b.e.o||a.v.desde.localeCompare(b.v.desde));
-    if(!F.length){const tr=el('tr');const td=el('td',null,VACL.length?'No hay períodos para mostrar con este filtro.':'No hay vacaciones cargadas.');td.colSpan=6;tr.append(td);tb.append(tr);}
+    const F=L.filter(x=>(pas||x.e.c!=='pasada')&&(!q||(x.v.n+' '+x.v.leg+' '+(x.v.notas||'')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q))).sort((a,b)=>a.e.o-b.e.o||a.v.desde.localeCompare(b.v.desde));
+    if(!F.length){const tr=el('tr');const td=el('td',null,VACL.length?'No hay períodos para mostrar con este filtro.':'No hay vacaciones cargadas.');td.colSpan=7;tr.append(td);tb.append(tr);}
     for(const {v,e} of F){const tr=el('tr',e.c==='curso'?'curso':e.c==='pasada'?'pasada':'');if(MARCA&&(v.leg===MARCA||v.n===MARCA))tr.classList.add('marca');
-      const nm=el('td');nm.append(el('b',null,v.n));if(v.revisar)nm.append(el('span','vrev','⚠ '+v.revisar+': se toma hasta el '+fx(v.fin)));
+      const nm=el('td');nm.append(el('b',null,v.n));if(v.notas){const x=el('span','vexc','!');x.title='Tiene notas: '+v.notas;x.setAttribute('aria-label','Tiene notas');nm.append(x);}if(v.revisar)nm.append(el('span','vrev','⚠ '+v.revisar+': se toma hasta el '+fx(v.fin)));
       const es=el('td');es.append(el('span','vest '+e.c,e.t));
-      tr.append(el('td',null,v.leg||'—'),nm,el('td','num',String(v.dias||'—')),el('td',null,fx(v.desde)),el('td',null,fx(v.hasta||v.fin)),es);tb.append(tr);}
+      tr.append(el('td',null,v.leg||'—'),nm,el('td','num',String(v.dias||'—')),el('td',null,fx(v.desde)),el('td',null,fx(v.hasta||v.fin)),es,el('td','vnota',v.notas||''));tb.append(tr);}
     const m=VACMETA||{},src=document.getElementById('vac-src');
     src.className='vsrc'+(m.error?' err':'');
     src.textContent=(m.origen==='drive'?`Datos de ${m.archivo} (carpeta de Drive VACACIONES)`:`Datos incluidos en el panel (${m.archivo||'VACACIONES.xlsx'})`)+(m.cuando?` · revisado a las ${new Date(m.cuando).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})}`:'')+(m.error?` · No se pudo actualizar desde Drive: ${m.error}`:'')+'.';
@@ -8390,8 +8397,8 @@ window.__closeRecs=()=>{const ov=$('#rcov');if(ov.hidden)return;ov.hidden=true;d
 /* ===================== Vacaciones del personal (carpeta de Drive «VACACIONES») =====================
    Registro que se abre desde el botón «Vacaciones» de la pestaña Tareas, se ve en su calendario
    y avisa 15 días y 7 días antes del comienzo de cada período. */
-const VAC_BASE=[{"leg":"14779","n":"FERRARO, MANUEL IGNACIO","dias":14,"desde":"2027-04-19","hasta":"2027-05-02"},{"leg":"14978","n":"SERVITA MOLINA, EDGAR ALBERTO","dias":14,"desde":"2026-11-23","hasta":"2027-12-06"},{"leg":"16453","n":"ESCURRA, IGNACIO","dias":14,"desde":"2027-02-01","hasta":"2027-02-14"},{"leg":"17591","n":"ACOSTA, PABLO EZEQUIEL","dias":21,"desde":"2026-12-21","hasta":"2027-01-10"},{"leg":"18988","n":"NUÑEZ, MARCOS DANIEL","dias":14,"desde":"2027-01-04","hasta":"2027-01-17"},{"leg":"19125","n":"SAIQUITA, JUAN PABLO","dias":28,"desde":"2027-01-25","hasta":"2027-02-21"},{"leg":"19256","n":"ZOTELO, ORLANDO GASTON","dias":14,"desde":"2027-02-15","hasta":"2027-02-28"},{"leg":"19753","n":"BORDENAVE, VALENTIN ARIEL","dias":14,"desde":"2027-01-11","hasta":"2027-01-24"},{"leg":"19980","n":"AGUIRRE, RICARDO ALBERTO","dias":12,"desde":"2027-01-18","hasta":"2027-01-31"},{"leg":"20094","n":"MORENO, NICOLAS AGUSTIN","dias":3,"desde":"2027-02-10","hasta":"2027-02-12"},{"leg":"18447","n":"AGUIRRE, CARLOS FEDERICO","dias":14,"desde":"2027-01-18","hasta":"2027-01-31"}];
-const VACS={folder:'1JoraU4js6R5lDjZf7Vn0pJbjiIMcEEZo',key:'AIzaSyA9EMUq28qjKsitPzFPh2kxHmEYFccZp_Q',ls:'chediack_vacaciones_v2',every:30*60*1000,busy:false,loaded:null};
+const VAC_BASE=[{"leg":"14779","n":"FERRARO, MANUEL IGNACIO","dias":14,"desde":"2027-04-19","hasta":"2027-05-02","notas":""},{"leg":"14978","n":"SERVITA MOLINA, EDGAR ALBERTO","dias":14,"desde":"2026-11-23","hasta":"2027-12-06","notas":""},{"leg":"16453","n":"ESCURRA, IGNACIO","dias":14,"desde":"2027-02-01","hasta":"2027-02-14","notas":""},{"leg":"17591","n":"ACOSTA, PABLO EZEQUIEL","dias":21,"desde":"2026-12-21","hasta":"2027-01-10","notas":"15 dias de vacaciones pendientes"},{"leg":"18988","n":"NUÑEZ, MARCOS DANIEL","dias":14,"desde":"2027-01-04","hasta":"2027-01-17","notas":""},{"leg":"19125","n":"SAIQUITA, JUAN PABLO","dias":28,"desde":"2027-01-25","hasta":"2027-02-21","notas":"15 dias de vacaciones pendientes"},{"leg":"19256","n":"ZOTELO, ORLANDO GASTON","dias":14,"desde":"2027-02-15","hasta":"2027-02-28","notas":""},{"leg":"19753","n":"BORDENAVE, VALENTIN ARIEL","dias":14,"desde":"2027-01-11","hasta":"2027-01-24","notas":""},{"leg":"19980","n":"AGUIRRE, RICARDO ALBERTO","dias":12,"desde":"2027-01-18","hasta":"2027-01-31","notas":""},{"leg":"20094","n":"MORENO, NICOLAS AGUSTIN","dias":3,"desde":"2027-02-10","hasta":"2027-02-12","notas":""},{"leg":"18447","n":"AGUIRRE, CARLOS FEDERICO","dias":14,"desde":"2027-01-18","hasta":"2027-01-31","notas":""}];
+const VACS={folder:'1JoraU4js6R5lDjZf7Vn0pJbjiIMcEEZo',key:'AIzaSyA9EMUq28qjKsitPzFPh2kxHmEYFccZp_Q',ls:'chediack_vacaciones_v3',every:30*60*1000,busy:false,loaded:null};
 let VAC=VAC_BASE,VACM={archivo:'VACACIONES.xlsx',origen:'base',cuando:null,error:''};
 const VAC_HDR=['LEGAJO','APELLIDO Y NOMBRES','DIAS','DESDE','HASTA'];
 const vNorm=x=>String(x==null?'':x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toUpperCase();
@@ -8409,10 +8416,12 @@ function vParse(wb){
   for(let i=0;i<Math.min(a.length,30)&&hr<0;i++){const r=a[i].map(vNorm);const k=r.indexOf('LEGAJO');
     if(k>=0&&VAC_HDR.every((x,j)=>r[k+j]===x)){hr=i;c0=k;}}
   if(hr<0)return null;
+  /* columna opcional «notas» (u «observaciones») en la fila de títulos */
+  const H=a[hr].map(vNorm),cn=H.findIndex(h=>h==='NOTAS'||h==='NOTA'||h==='OBSERVACIONES'||h==='OBSERVACION');
   const out=[];
   for(let i=hr+1;i<a.length;i++){const r=a[i],leg=String(r[c0]==null?'':r[c0]).trim(),n=String(r[c0+1]||'').trim();
     if(!leg&&!n)continue;const d0=vISO(r[c0+3]),d1=vISO(r[c0+4]);if(!n||!d0)continue;
-    out.push({leg:leg.replace(/\.0+$/,''),n,dias:+r[c0+2]||0,desde:d0,hasta:d1||''});}
+    out.push({leg:leg.replace(/\.0+$/,''),n,dias:+r[c0+2]||0,desde:d0,hasta:d1||'',notas:cn>=0?String(r[cn]==null?'':r[cn]).trim():''});}
   return out.length?out:null;}
 
 /* fin real del período: HASTA; si no coincide con los DÍAS (diferencia > 7), se toma DESDE + DÍAS − 1 y se marca para revisar */
@@ -8443,6 +8452,7 @@ async function vacSync(force){
     throw new Error('ninguna planilla tiene la hoja «VACACIONES» con LEGAJO · APELLIDO Y NOMBRES · DIAS · DESDE · HASTA');
   }catch(e){VACM={...VACM,error:String(e&&e.message||e)};vacPush();return false;}finally{VACS.busy=false;}}
 window.__vacSync=()=>vacSync(true);
+try{localStorage.removeItem('chediack_vacaciones_v2');}catch(e){}
 try{const o=JSON.parse(localStorage.getItem(VACS.ls)||'null');if(o&&Array.isArray(o.rows)&&o.rows.length){VAC=o.rows;VACS.loaded=o.key;VACM={...VACM,...(o.meta||{})};}}catch(e){}
 window.__vacAll=vacList();window.__vacMeta={...VACM};
 setTimeout(()=>vacSync(false),2500);setInterval(()=>{if(!document.hidden)vacSync(false);},VACS.every);
@@ -8461,7 +8471,7 @@ function avItems(){const hoy=avHoyISO(),L=[];
   L.forEach(x=>{x.vence=avVence(x.fecha);x.desde=x.vence-AV_ANT*60000;x.key=x.tipo+':'+x.id+':'+x.fecha;});
   /* vacaciones: aviso 15 días antes y 7 días antes del comienzo */
   (window.__vacAll||[]).forEach(v=>{const[y,m,d]=v.desde.split('-').map(Number),ini=new Date(y,m-1,d).getTime(),DIA=864e5;
-    [[15,7],[7,0]].forEach(([a,b])=>L.push({tipo:'vac',dias:a,id:v.leg||v.n,fecha:v.desde,titulo:v.n,v,meta:`Del ${v.desde.split('-').reverse().join('/')} al ${v.fin.split('-').reverse().join('/')} · ${v.dias} días`,desde:ini-a*DIA,vence:ini-b*DIA,key:'vac'+a+':'+(v.leg||v.n)+':'+v.desde}));});
+    [[15,7],[7,0]].forEach(([a,b])=>L.push({tipo:'vac',dias:a,id:v.leg||v.n,fecha:v.desde,titulo:v.n,v,meta:`Del ${v.desde.split('-').reverse().join('/')} al ${v.fin.split('-').reverse().join('/')} · ${v.dias} días${v.notas?' · ⚠ '+v.notas:''}`,desde:ini-a*DIA,vence:ini-b*DIA,key:'vac'+a+':'+(v.leg||v.n)+':'+v.desde}));});
   return L.sort((a,b)=>a.vence-b.vence);}
 const AV_IC={vac:'<svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M4 9c2-4 14-4 16 0"/><path d="M4 9c3-1 5 0 8 0s5-1 8 0"/><path d="M8 21h8"/></svg>',tarea:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>',rec:'<svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'};
 function avVer(x){if(x.tipo==='vac'){inFrame('tk',(d,w)=>{try{w.__tkAbrirVac(x.id);}catch(e){}});return;}if(x.tipo==='rec'){try{__openRecs(x.id);}catch(e){}}else{try{ACT.tk_card(x.id);}catch(e){}}}
