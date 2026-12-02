@@ -177,11 +177,6 @@ header.top{padding:18px 0 12px}
 .loc.info{background:var(--accent-soft);color:var(--accent)}.loc.good{background:var(--good-soft);color:var(--good)}
 @media (max-width:1100px){.hgrid{grid-template-columns:1fr}}
 .chead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
-/* Inicio: alerta de vacaciones */
-.vacal{margin-bottom:16px;padding:12px 14px;cursor:default;align-items:center}
-.vacal p{font-size:13.5px}.vacal .src{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
-.vacal.warn .src{color:var(--warn)}.vacal.info .src{color:var(--accent)}
-.vacal svg{width:22px;height:22px;margin-top:0}
 /* Botón de pantalla completa y modo exhibición */
 .hbtns{display:grid;grid-template-columns:auto auto;gap:6px;justify-items:stretch}.hbtns .fsbtn{grid-column:1/-1}
 .hbtns #theme{width:100%;justify-content:center}
@@ -338,7 +333,7 @@ body.kiosk #hlReset{display:none}
 .avdot{position:absolute;top:6px;right:8px;width:8px;height:8px;border-radius:50%;background:#3FB87A;box-shadow:0 0 0 2px rgba(0,0,0,.25)}.avbtn.off .avdot{background:#8A99A3}
 #avstack{position:fixed;right:18px;bottom:18px;z-index:2600;display:flex;flex-direction:column-reverse;gap:10px;width:min(380px,calc(100vw - 36px));pointer-events:none}
 .avt{pointer-events:auto;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:start;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.28);padding:12px 12px 12px 14px}
-.avt.rec{border-left-color:#7A4FA8}
+.avt.rec{border-left-color:#7A4FA8}.avt.vac{border-left-color:#1F8A6E}.avt.vac .ic{background:#E2F4EE;color:#1F8A6E}.avt.vac .k{color:#1F8A6E}
 .avt .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--warn-soft);color:var(--warn);grid-row:1/4}.avt.rec .ic{background:#F1EAF8;color:#7A4FA8}
 .avt .ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .avt .k{font-size:11.5px;font-weight:700;color:var(--warn);text-transform:uppercase;letter-spacing:.03em}.avt.rec .k{color:#7A4FA8}
@@ -361,6 +356,7 @@ body.kiosk #hlReset{display:none}
 .avlist .vac{font-size:12.5px;color:var(--muted)}
 .avdlg footer{display:flex;justify-content:flex-end;gap:8px}.avdlg .btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
 .kpi.crit .ico{background:var(--bad-soft)}.kpi.crit .ico svg{stroke:var(--bad)}.kpi.crit .val{color:var(--bad)}
+.kpi .kper{margin-left:auto;align-self:flex-start;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
 .pfil{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
 </style>
 <script>(function(){
@@ -4099,6 +4095,28 @@ a.ch-btn{text-decoration:none;display:inline-flex;align-items:center}
 .ch-legend .rec-tg{display:inline-flex;align-items:center;gap:5px;margin-left:auto;cursor:pointer;font-weight:500}
 :root{--c-rec:#7A4FA8;--c-rec-soft:#F1EAF8}:root[data-theme="dark"]{--c-rec:#B995E0;--c-rec-soft:#2A2236}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-rec:#B995E0;--c-rec-soft:#2A2236}}
+.cal-chip.cal-vac{--tone:#1F8A6E;background:#E2F4EE;border-left-style:solid;font-weight:600}
+:root[data-theme="dark"] .cal-chip.cal-vac{background:#173329}
+.ch-legend .vac-l{display:inline-flex;align-items:center;gap:4px}
+.vac-n{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:999px;background:#1F8A6E;color:#fff;font-size:11px;font-weight:700;vertical-align:1px}
+.dlg.dlg-vac{width:min(860px,calc(100vw - 24px))}
+.dlg-vac .vhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dlg-vac .vk{display:flex;flex-direction:column;padding:8px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);min-width:120px}
+.dlg-vac .vk b{font-family:var(--display);font-size:20px}.dlg-vac .vk span{font-size:11.5px;color:var(--muted)}
+.dlg-vac .vk.on{border-color:#1F8A6E;background:#E2F4EE}:root[data-theme="dark"] .dlg-vac .vk.on{background:#173329}
+.dlg-vac .vtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:2px}
+.dlg-vac .vtools input[type=search]{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);min-width:220px}
+.dlg-vac .vtools label{display:inline-flex!important;flex-direction:row!important;gap:6px;align-items:center;font-size:12.5px;margin:0}
+.dlg-vac .vwrap{max-height:min(52vh,480px);overflow:auto;border:1px solid var(--line);border-radius:12px}
+.dlg-vac table{width:100%;border-collapse:collapse;font-size:13px}
+.dlg-vac th{position:sticky;top:0;background:var(--surface2);text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+.dlg-vac td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.dlg-vac td.num{text-align:right;font-variant-numeric:tabular-nums}
+.dlg-vac tr.curso td{background:#E2F4EE}.dlg-vac tr.pasada td{color:var(--muted)}.dlg-vac tr.marca td{box-shadow:inset 0 0 0 9999px rgba(31,138,110,.12)}
+:root[data-theme="dark"] .dlg-vac tr.curso td{background:#173329}
+.vest{display:inline-flex;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap;background:var(--surface2);color:var(--muted)}
+.vest.curso{background:#1F8A6E;color:#fff}.vest.a7{background:var(--bad-soft);color:var(--bad)}.vest.a15{background:var(--warn-soft);color:var(--warn)}.vest.prox{background:var(--accent-soft);color:var(--accent)}
+.vrev{display:block;font-size:11px;color:var(--warn);margin-top:2px}
+.dlg-vac .vsrc{font-size:12px;color:var(--muted)}.dlg-vac .vsrc.err{color:var(--bad)}
 .tk-edbtn{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:11.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid transparent;border-radius:8px;padding:2px 8px;cursor:pointer}.tk-edbtn:hover{border-color:var(--accent2)}.tk-edbtn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"></head>
@@ -4142,6 +4160,7 @@ window.fetch=async function(u,o){const s=String(u&&u.url||u);
   </div>
   <div class="hdr-right">
     <button type="button" class="btn nueva" id="b-nueva"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="vertical-align:-3px;margin-right:5px"><path d="M12 5v14M5 12h14"/></svg>Nueva tarea</button>
+    <button type="button" class="btn" id="b-vac" title="Registro de vacaciones del personal"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><path d="M12 3v18"/><path d="M4 9c2-4 14-4 16 0"/><path d="M4 9c3-1 5 0 8 0s5-1 8 0"/><path d="M8 21h8"/></svg>Vacaciones<span class="vac-n" id="vac-n" hidden></span></button>
     <button type="button" class="btn" id="b-recs" title="Abrir recordatorios" onclick="try{parent.__openRecs()}catch(e){}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Recordatorios</button>
     <button type="button" class="btn" id="b-irtab" title="Ir al tablero de tareas"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-3px;margin-right:5px"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg>Tablero de tareas</button>
     <button type="button" class="btn" id="b-ircal" title="Ir al calendario de finalización"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-3px;margin-right:5px"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Calendario</button>
@@ -4222,7 +4241,7 @@ window.fetch=async function(u,o){const s=String(u&&u.url||u);
   <section class="card" id="calendario">
     <div class="ot-head">
       <div><h2 class="ot-h"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>Calendario de finalización</h2>
-      <div class="meta">Cada tarea aparece en su fecha estimada de finalización (columna FECHA DE CUMPLIMIENTO) y cada recordatorio en su fecha. Las fechas de las tareas se cambian desde su tarjeta; los recordatorios se abren al tocarlos.</div></div>
+      <div class="meta">Cada tarea aparece en su fecha estimada de finalización (columna FECHA DE CUMPLIMIENTO), cada recordatorio en su fecha y las vacaciones del personal en cada día de su período. Las fechas de las tareas se cambian desde su tarjeta; los recordatorios se abren al tocarlos.</div></div>
       <div class="cal-nav">
         <button type="button" class="ch-btn" id="cal-prev" aria-label="Mes anterior">‹</button>
         <select class="cal-mes" id="cal-mes" aria-label="Mes"></select>
@@ -4230,7 +4249,7 @@ window.fetch=async function(u,o){const s=String(u&&u.url||u);
         <button type="button" class="ch-btn" id="cal-hoy">Hoy</button>
       </div>
     </div>
-    <div class="ch-legend"><span class="t-no"><i></i>No iniciado</span><span class="t-curso"><i></i>En curso</span><span class="t-det"><i></i>Detenido</span><span class="t-listo"><i></i>Listo</span><span class="atraso-l"><b></b>Vencida</span><span class="rec-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Recordatorio</span><label class="rec-tg"><input type="checkbox" id="cal-rec"> Mostrar recordatorios</label></div>
+    <div class="ch-legend"><span class="t-no"><i></i>No iniciado</span><span class="t-curso"><i></i>En curso</span><span class="t-det"><i></i>Detenido</span><span class="t-listo"><i></i>Listo</span><span class="atraso-l"><b></b>Vencida</span><span class="vac-l">🌴 Vacaciones</span><span class="rec-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Recordatorio</span><label class="rec-tg"><input type="checkbox" id="cal-vac"> Mostrar vacaciones</label><label class="rec-tg" style="margin-left:12px"><input type="checkbox" id="cal-rec"> Mostrar recordatorios</label></div>
     <div id="cal-grid"></div>
     <p class="cal-nota" id="cal-nota"></p>
     <div class="cal-sin" id="cal-sin" hidden></div>
@@ -4841,6 +4860,7 @@ const mesSum = (ym, n) => { let [y, m] = ym.split('-').map(Number); m += n; whil
 const nomMes = (ym) => { const [y, m] = ym.split('-').map(Number); return cap(MESES[m - 1].toUpperCase()) + ' ' + y; };
 function chipCal(t) {
   if (t._rec) return chipRec(t);
+  if (t._vac) return chipVac(t);
   const b = el('button', 'cal-chip ' + CLS[t.estado] + (t.vencida ? ' venc' : '') + (t.estado === 'LISTO' ? ' listo' : ''));
   b.type = 'button'; b.style.setProperty('--pt', PRIO_PUNTO[t.prioridad] || 'transparent');
   b.title = `${t.descripcion}\n${cap(t.estado)}${t.vencida ? ' · vencida' : ''} · ${t.prioridad === 'SIN ASIGNAR' ? 'sin prioridad' : 'prioridad ' + t.prioridad.toLowerCase()}\nResp.: ${t.responsable} · Obra: ${t.obra}`;
@@ -4848,6 +4868,21 @@ function chipCal(t) {
   b.onclick = () => irATarjeta(t.id);
   return b;
 }
+// --- vacaciones en el calendario ---
+let VACL = [], VACMETA = {}, CAL_VAC = true;
+try { CAL_VAC = localStorage.getItem('chediack_cal_vacaciones') !== '0'; } catch (e) {}
+try { VACL = (parent.__vacAll || []).slice(); VACMETA = parent.__vacMeta || {}; } catch (e) {}
+const corto = (n) => { const a = String(n || '').split(','), ap = (a[0] || '').trim().toLowerCase().replace(/(^|\s)\S/g, (m) => m.toUpperCase()), no = (a[1] || '').trim().split(/\s+/)[0] || ''; return ap + (no ? ' ' + no[0].toUpperCase() + '.' : ''); };
+function calVacDias() { const M = new Map(); if (!CAL_VAC) return M;
+  for (const v of VACL) { if (!v.desde || !v.fin) continue; let d = new Date(v.desde + 'T00:00:00Z'); const f = new Date(v.fin + 'T00:00:00Z'); let i = 0;
+    while (d <= f && i++ < 400) { const k = d.toISOString().slice(0, 10); (M.get(k) || M.set(k, []).get(k)).push(v); d.setUTCDate(d.getUTCDate() + 1); } }
+  return M; }
+function chipVac(t) { const b = el('button', 'cal-chip cal-vac'); b.type = 'button';
+  b.title = 'Vacaciones\n' + t.lista.map((v) => `${v.n} · del ${v.desde.split('-').reverse().join('/')} al ${v.fin.split('-').reverse().join('/')}`).join('\n');
+  b.append(el('span', null, '🌴 ' + t.lista.map((v) => corto(v.n)).join(', ')));
+  b.onclick = () => abrirVac(t.lista.length === 1 ? (t.lista[0].leg || t.lista[0].n) : '');
+  return b; }
+window.__tkVac = (l, m) => { VACL = (l || []).slice(); VACMETA = m || {}; try { calendario(filtrar(actuales())); } catch (e) {} vacBadge(); if (document.getElementById('dlg-vac') && document.getElementById('dlg-vac').open) pintarVac(); };
 // --- recordatorios en el calendario ---
 let RECS = [], CAL_REC = true;
 try { CAL_REC = localStorage.getItem('chediack_cal_recordatorios') !== '0'; } catch (e) {}
@@ -4872,8 +4907,11 @@ function calendario(rows) {
   // Recordatorios (módulo Recordatorios, sincronizado con Drive): van primero en su día
   const recs = calRecs();
   recs.forEach((r) => { const l = porDia.get(r.fecha) || []; l.unshift(r); porDia.set(r.fecha, l); });
+  // Vacaciones del personal: un chip por día con todas las personas que están de vacaciones
+  const vacDias = calVacDias();
+  vacDias.forEach((lista, dia) => { const l = porDia.get(dia) || []; l.unshift({ _vac: true, dia, lista }); porDia.set(dia, l); });
   // Selector de meses: los que tienen tareas o recordatorios, el actual y el elegido
-  const meses = [...new Set([...conFecha.map((t) => t.cumplimiento_iso.slice(0, 7)), ...recs.map((r) => r.fecha.slice(0, 7)), hoy.slice(0, 7), calMes])].sort();
+  const meses = [...new Set([...conFecha.map((t) => t.cumplimiento_iso.slice(0, 7)), ...recs.map((r) => r.fecha.slice(0, 7)), ...[...vacDias.keys()].map((d) => d.slice(0, 7)), hoy.slice(0, 7), calMes])].sort();
   const cuenta = d3.rollup(conFecha, (v) => v.length, (t) => t.cumplimiento_iso.slice(0, 7));
   $('cal-mes').replaceChildren(...meses.map((m) => new Option(nomMes(m) + (cuenta.get(m) ? ` (${cuenta.get(m)})` : ''), m)));
   $('cal-mes').value = calMes;
@@ -5320,6 +5358,47 @@ sincronizarDrive(false); programarDrive();
 
 @@SC@@script>
 <script>(function(){const c=document.getElementById('cal-rec');if(!c)return;c.checked=CAL_REC;c.onchange=()=>{CAL_REC=c.checked;try{localStorage.setItem('chediack_cal_recordatorios',CAL_REC?'1':'0');}catch(e){}calendario(filtrar(actuales()));};})();@@SC@@script><script>(function(){
+  const btn=document.getElementById('b-vac'),bad=document.getElementById('vac-n');
+  const dlg=document.createElement('dialog');dlg.id='dlg-vac';dlg.className='dlg dlg-vac';dlg.setAttribute('aria-labelledby','vac-t');
+  dlg.innerHTML=`<form method="dialog"><header><h2 id="vac-t">Registro de vacaciones</h2><p class="vsrc" id="vac-src"></p></header>
+    <div class="vhead" id="vac-kpis"></div>
+    <div class="vtools"><input type="search" id="vac-q" placeholder="Buscar por nombre o legajo" aria-label="Buscar"><label><input type="checkbox" id="vac-pas"> Mostrar finalizadas</label><span class="hint">Aviso automático 15 días y 7 días antes del comienzo.</span></div>
+    <div class="vwrap"><table><thead><tr><th>Legajo</th><th>Apellido y nombres</th><th class="num">Días</th><th>Desde</th><th>Hasta</th><th>Estado</th></tr></thead><tbody id="vac-tb"></tbody></table></div>
+    <footer><button type="button" class="ch-btn" id="vac-sync">Actualizar desde Drive</button><button type="submit" class="ch-btn primary">Cerrar</button></footer></form>`;
+  document.body.appendChild(dlg);
+  let MARCA='';
+  const fx=s=>s?s.split('-').reverse().join('/'):'—';
+  const DIA=864e5,t0=()=>{const d=new Date(hoy+'T00:00:00Z');return +d;},D=s=>+new Date(s+'T00:00:00Z');
+  function estado(v){const h=t0(),a=D(v.desde),b=D(v.fin);
+    if(h>b)return {c:'pasada',t:'Finalizadas',o:3};
+    if(h>=a)return {c:'curso',t:`En curso · vuelve el ${fx(new Date(b+DIA).toISOString().slice(0,10))}`,o:0};
+    const n=Math.round((a-h)/DIA);return {c:n<=7?'a7':n<=15?'a15':'prox',t:n===1?'Comienza mañana':`Comienza en ${n} días`,o:1,n};}
+  window.vacBadge=()=>{const n=VACL.filter(v=>{const e=estado(v);return e.c==='curso'||e.c==='a7'||e.c==='a15';}).length;bad.hidden=!n;bad.textContent=n;
+    btn.title=n?`${n} ${n===1?'persona de vacaciones o por salir':'personas de vacaciones o por salir'} en los próximos 15 días`:'Registro de vacaciones del personal';};
+  window.pintarVac=()=>{const q=(document.getElementById('vac-q').value||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),pas=document.getElementById('vac-pas').checked;
+    const L=VACL.map(v=>({v,e:estado(v)}));
+    const cur=L.filter(x=>x.e.c==='curso').length,p15=L.filter(x=>x.e.c==='a7'||x.e.c==='a15').length,prox=L.filter(x=>x.e.o===1).length,dias=VACL.reduce((s,v)=>s+(+v.dias||0),0);
+    document.getElementById('vac-kpis').innerHTML=`<div class="vk${cur?' on':''}"><b>${cur}</b><span>De vacaciones hoy</span></div><div class="vk"><b>${p15}</b><span>Salen en 15 días</span></div><div class="vk"><b>${prox}</b><span>Próximos períodos</span></div><div class="vk"><b>${VACL.length}</b><span>Personas · ${dias} días en total</span></div>`;
+    const tb=document.getElementById('vac-tb');tb.replaceChildren();
+    const F=L.filter(x=>(pas||x.e.c!=='pasada')&&(!q||(x.v.n+' '+x.v.leg).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q))).sort((a,b)=>a.e.o-b.e.o||a.v.desde.localeCompare(b.v.desde));
+    if(!F.length){const tr=el('tr');const td=el('td',null,VACL.length?'No hay períodos para mostrar con este filtro.':'No hay vacaciones cargadas.');td.colSpan=6;tr.append(td);tb.append(tr);}
+    for(const {v,e} of F){const tr=el('tr',e.c==='curso'?'curso':e.c==='pasada'?'pasada':'');if(MARCA&&(v.leg===MARCA||v.n===MARCA))tr.classList.add('marca');
+      const nm=el('td');nm.append(el('b',null,v.n));if(v.revisar)nm.append(el('span','vrev','⚠ '+v.revisar+': se toma hasta el '+fx(v.fin)));
+      const es=el('td');es.append(el('span','vest '+e.c,e.t));
+      tr.append(el('td',null,v.leg||'—'),nm,el('td','num',String(v.dias||'—')),el('td',null,fx(v.desde)),el('td',null,fx(v.hasta||v.fin)),es);tb.append(tr);}
+    const m=VACMETA||{},src=document.getElementById('vac-src');
+    src.className='vsrc'+(m.error?' err':'');
+    src.textContent=(m.origen==='drive'?`Datos de ${m.archivo} (carpeta de Drive VACACIONES)`:`Datos incluidos en el panel (${m.archivo||'VACACIONES.xlsx'})`)+(m.cuando?` · revisado a las ${new Date(m.cuando).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})}`:'')+(m.error?` · No se pudo actualizar desde Drive: ${m.error}`:'')+'.';
+    const mk=tb.querySelector('tr.marca');if(mk)mk.scrollIntoView({block:'center'});};
+  window.abrirVac=window.__tkAbrirVac=(id)=>{MARCA=id||'';const p=document.getElementById('vac-pas');if(MARCA){const v=VACL.find(x=>x.leg===MARCA||x.n===MARCA);if(v&&estado(v).c==='pasada')p.checked=true;}pintarVac();if(!dlg.open)dlg.showModal();};
+  btn.onclick=()=>abrirVac('');
+  document.getElementById('vac-q').oninput=pintarVac;document.getElementById('vac-pas').onchange=pintarVac;
+  document.getElementById('vac-sync').onclick=async()=>{const b=document.getElementById('vac-sync');b.disabled=true;b.textContent='Actualizando…';try{await parent.__vacSync();}catch(e){}b.disabled=false;b.textContent='Actualizar desde Drive';pintarVac();};
+  dlg.addEventListener('close',()=>{MARCA='';});
+  const c=document.getElementById('cal-vac');if(c){c.checked=CAL_VAC;c.onchange=()=>{CAL_VAC=c.checked;try{localStorage.setItem('chediack_cal_vacaciones',CAL_VAC?'1':'0');}catch(e){}calendario(filtrar(actuales()));};}
+  vacBadge();try{calendario(filtrar(actuales()));}catch(e){}
+})();
+@@SC@@script><script>(function(){
 if(window.__abrirEditorTarea)return;
 var css=".tked{border:1px solid var(--line,#E1E8ED);border-radius:16px;padding:0;background:var(--surface,#fff);color:var(--fg,#13242E);box-shadow:0 20px 60px rgba(0,0,0,.3);width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 24px);font-family:var(--font,inherit)}"+
 ".tked::backdrop{background:rgba(12,26,34,.55)}.tked form{display:flex;flex-direction:column;gap:14px;padding:20px 22px}"+
@@ -6566,6 +6645,7 @@ td.tk{max-width:440px;color:var(--fg2)}
 .totop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .kdonut{position:relative}.kdonut .sec,.kdonut .val{padding-right:96px}.ddonut{position:absolute;right:18px;top:50%;transform:translateY(-38%);width:88px;height:88px}.ddonut circle{transition:stroke-width .15s}.ddonut circle:hover{stroke-width:14}
+.kpi .kper{margin-left:auto;align-self:flex-start;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
 :root{--c-sv:#8E5BB5}[data-theme="dark"]{--c-sv:#B58AD9}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-sv:#B58AD9}}</style></head>
 <body><script>(function(){window.__segKey="ps";var P=null;try{P=parent!==window?parent:null;}catch(e){}var fm=false;try{fm=(P||window).location.protocol==='file:';}catch(e){}window.__fileMode=fm;try{if(P&&!window.claude&&!fm)window.claude={use:function(n){return new Promise(function(res){var i=0;(function w(){try{if(P.claude&&typeof P.claude.use==='function'){Promise.resolve(P.claude.use(n)).then(res,function(){res(null);});return;}}catch(e){}if(++i>40){res(null);return;}setTimeout(w,100);})();});}};}catch(e){}try{var t=parent.document.documentElement.getAttribute('data-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}window.__reloadMe=function(){try{parent.__reloadFrame(window.__segKey);}catch(e){location.reload();}};})();@@SC@@script><style>.logo{display:none!important}#theme,#themeBtn{display:none!important}header.top{padding-top:16px}</style><script>(function(){
 /* Dentro de claude.ai la página no puede llamar a la API de Google: las consultas a Drive pasan por el conector */
@@ -6786,7 +6866,7 @@ function renderKPIs(L){
   const auOps=new Set(au.map(o=>o.op)).size;
   const tone=pp==null?'':pp>=90?'good':pp>=80?'warn':'crit';
   const K=[
-    {i:'ucheck',l:'Presentismo',v:pp==null?'–':Math.round(pp),u:pp==null?'':' %',c:tone,s:`${pr.length} presencias de ${pr.length+au.length} operario-día`,sp:B.map(d=>d.pp),col:tone==='good'?'var(--good)':tone==='warn'?'var(--warn)':'var(--bad)'},
+    {i:'ucheck',l:'Presentismo',per:periodoTxt(),v:pp==null?'–':Math.round(pp),u:pp==null?'':' %',c:tone,s:`${pr.length} presencias de ${pr.length+au.length} operario-día`,sp:B.map(d=>d.pp),col:tone==='good'?'var(--good)':tone==='warn'?'var(--warn)':'var(--bad)'},
     {i:'ux',l:'Ausencias',v:au.length,c:au.length?'crit':'',s:`${auOps} ${plural(auOps,'operario','operarios')} · ${fr.length} ${plural(fr.length,'franco','francos')} aparte`,sp:B.map(d=>d.au),col:'var(--bad)'},
     {i:'wrench',l:'Asignados a OT',v:nf(enOT.length/nd),u:' /día',s:`${enOT.length} operario-día · ${new Set(L.flatMap(o=>[...o.ots])).size} OT distintas`,sp:B.map(d=>d.ot+d.mx),col:'var(--c-ot)'},
     (()=>{const ht=L.reduce((s,o)=>s+o.hOT,0),hs=L.reduce((s,o)=>s+(o.hSV||0),0),ho=L.reduce((s,o)=>s+o.hOx,0),tt=ht+hs+ho;
@@ -6795,9 +6875,15 @@ function renderKPIs(L){
       const svg=tt?`<svg class="ddonut" viewBox="0 0 72 72" role="img" aria-label="Distribución de horas"><circle cx="36" cy="36" r="${R}" fill="none" style="stroke:var(--line)" stroke-width="12"/>${seg(ht,'var(--c-ot)','OT de taller')}${seg(hs,'var(--c-sv)','OT de servicio')}${seg(ho,'var(--c-ox)','Otras tareas')}</svg>`:'';
       return {i:'pie',l:'Distribución de horas',v:nf(tt),u:' h',s:'Horas trabajadas en el período',bar:svg,cls:'kdonut'};})(),
     {i:'clock',l:'Horas en OT',v:pct(hOT,hT),u:' %',s:`${nf(hOT)} de ${nf(hT)} h trabajadas`,sp:B.map(d=>d.hOT+d.hOx?d.hOT/(d.hOT+d.hOx)*100:0)}];
-  $('#kpis').innerHTML=K.map(k=>`<div class="card kpi ${k.c||''} ${k.cls||''}"><div class="top"><div class="ico">${ico(k.i)}</div></div><div class="lbl">${k.l}</div><div class="val num">${k.v}${k.u?`<small>${k.u}</small>`:''}</div><div class="sec">${k.s}</div>${k.bar||spark(k.sp,k.col||'var(--accent)')}</div>`).join('');
+  $('#kpis').innerHTML=K.map(k=>`<div class="card kpi ${k.c||''} ${k.cls||''}"><div class="top"><div class="ico">${ico(k.i)}</div>${k.per?`<span class="kper" title="Período medido">${k.per}</span>`:''}</div><div class="lbl">${k.l}</div><div class="val num">${k.v}${k.u?`<small>${k.u}</small>`:''}</div><div class="sec">${k.s}</div>${k.bar||spark(k.sp,k.col||'var(--accent)')}</div>`).join('');
 }
 
+/* período medido (para la leyenda de la tarjeta de presentismo) */
+function periodoTxt(){const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const f=F.from||'',t=F.to||'',fx=s=>s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(2,4);
+  if(!f&&!t)return DAYS.length?`Todo el período · ${fx(DAYS[0])} – ${fx(DAYS[DAYS.length-1])}`:'Todo el período';
+  if(f&&t&&f.slice(8)==='01'&&f.slice(0,7)===t.slice(0,7)){const[y,m]=f.split('-').map(Number);if(+t.slice(8)===new Date(y,m,0).getDate())return `${MES[m-1]} ${y}`;}
+  return `${f?fx(f):'Inicio'} – ${t?fx(t):'hoy'}`;}
 /* ===== gráfico de columnas apiladas por día (gráficos 1 y 3) ===== */
 
 /* 1 · presentismo diario */
@@ -8081,7 +8167,7 @@ window.__tipoRec=function(r){var s=N((r&&r.titulo)+' '+(r&&r.notas||''));var sf=
 
 <div id="avstack" aria-live="assertive" aria-label="Avisos de vencimiento"></div>
 <dialog id="avdlg" class="avdlg" aria-labelledby="avT"><form method="dialog">
-  <header><h2 id="avT">Avisos de vencimiento</h2><p>Aparece un aviso emergente <b>1 hora antes</b> de que venza cada tarea abierta (fecha de cumplimiento) y cada recordatorio pendiente.</p></header>
+  <header><h2 id="avT">Avisos de vencimiento</h2><p>Aparece un aviso emergente <b>1 hora antes</b> de que venza cada tarea abierta (fecha de cumplimiento) y cada recordatorio pendiente, y <b>15 días y 7 días antes</b> del comienzo de cada período de vacaciones.</p></header>
   <label class="avsw"><input type="checkbox" id="avOn"> Avisos emergentes activados</label>
   <label class="avrow">Hora de vencimiento<input type="time" id="avHora" step="900"><span>Las fechas no tienen hora: se toma que vencen a esta hora del día, así que el aviso sale a las <b id="avHoraAv">17:00</b>.</span></label>
   <div class="avrow"><span class="avlab">Avisos de Windows</span><span id="avSis"></span></div>
@@ -8116,7 +8202,7 @@ window.__tipoRec=function(r){var s=N((r&&r.titulo)+' '+(r&&r.notas||''));var sf=
   </nav>
 </div></div>
 
-<main id="home" class="pad" role="tabpanel" aria-label="Inicio"><div class="wrap hw"><div class="vacal" id="vacal" hidden></div><div class="raviso" id="hRec" role="status" aria-live="polite" hidden><span class="ra-tipo" id="hRecTipo"></span><button type="button" class="ra-txt" id="hRecTxt" title="Abrir en Recordatorios"></button><span class="ra-nav"><button type="button" id="hRecPrev" aria-label="Aviso anterior">‹</button><span id="hRecPos"></span><button type="button" id="hRecNext" aria-label="Aviso siguiente">›</button><button type="button" id="hRecPausa" aria-label="Pausar avisos">❚❚</button><button type="button" class="ra-all" id="hRecAll">Recordatorios</button></span></div><div class="hgrid"><div class="hk-area" data-w="k"><div class="kpis hk" id="homeKpis"></div></div><div class="hp-area" data-w="p"><div class="hp2"><div id="homeGe"></div><div id="homePres"></div></div></div><div class="card hmap hboard" data-w="m"><div class="chead"><div><h3>Tablero de tareas</h3><div class="hint" id="tbHint" title="Arrastrá las tarjetas entre columnas para cambiar su estado o editá los campos: los cambios quedan en Tareas, pendientes de guardar en Drive">Tareas abiertas del sector por estado · primero las de prioridad alta y las vencidas · clic en una tarea para abrirla en Tareas</div></div></div><div class="tbw" id="tboard"><div class="empty">Cargando tareas…</div></div></div><article class="card hrec" data-w="r"><div class="chead"><div><h3>Ítems recibidos en almacén</h3><div class="hint" id="rechint">Primero los de pedidos con OT asignada</div></div></div><div class="list reclist" id="rec"><div class="empty">Cargando pedidos de compra…</div></div></article></div></div></main>
+<main id="home" class="pad" role="tabpanel" aria-label="Inicio"><div class="wrap hw"><div class="raviso" id="hRec" role="status" aria-live="polite" hidden><span class="ra-tipo" id="hRecTipo"></span><button type="button" class="ra-txt" id="hRecTxt" title="Abrir en Recordatorios"></button><span class="ra-nav"><button type="button" id="hRecPrev" aria-label="Aviso anterior">‹</button><span id="hRecPos"></span><button type="button" id="hRecNext" aria-label="Aviso siguiente">›</button><button type="button" id="hRecPausa" aria-label="Pausar avisos">❚❚</button><button type="button" class="ra-all" id="hRecAll">Recordatorios</button></span></div><div class="hgrid"><div class="hk-area" data-w="k"><div class="kpis hk" id="homeKpis"></div></div><div class="hp-area" data-w="p"><div class="hp2"><div id="homeGe"></div><div id="homePres"></div></div></div><div class="card hmap hboard" data-w="m"><div class="chead"><div><h3>Tablero de tareas</h3><div class="hint" id="tbHint" title="Arrastrá las tarjetas entre columnas para cambiar su estado o editá los campos: los cambios quedan en Tareas, pendientes de guardar en Drive">Tareas abiertas del sector por estado · primero las de prioridad alta y las vencidas · clic en una tarea para abrirla en Tareas</div></div></div><div class="tbw" id="tboard"><div class="empty">Cargando tareas…</div></div></div><article class="card hrec" data-w="r"><div class="chead"><div><h3>Ítems recibidos en almacén</h3><div class="hint" id="rechint">Primero los de pedidos con OT asignada</div></div></div><div class="list reclist" id="rec"><div class="empty">Cargando pedidos de compra…</div></div></article></div></div></main>
 
 <section id="view-ordenes" role="tabpanel" hidden><div class="subtabs" role="tablist" aria-label="Tipo de orden de trabajo"><button type="button" role="tab" data-sub="taller" aria-selected="true">OT de taller<span class="sc" id="sc-ot"></span></button><button type="button" role="tab" data-sub="servicio" aria-selected="false">OT de servicio<span class="sc" id="sc-sv"></span></button></div><div class="loading" id="ld-sv" hidden>Cargando OT de servicio…</div><div class="loading" id="ld-ot">Cargando panel de órdenes de trabajo…</div></section>
 <section id="view-reparaciones" role="tabpanel" hidden><div class="loading" id="ld-rv">Cargando panel de reparaciones valorizadas…</div></section>
@@ -8300,6 +8386,66 @@ window.__openRecs=(id)=>{const ov=$('#rcov');rcPrevFocus=document.activeElement;
 window.__closeRecs=()=>{const ov=$('#rcov');if(ov.hidden)return;ov.hidden=true;document.documentElement.style.overflow='';try{(FR.tk&&FR.tk.contentWindow||window).focus();}catch(e){}};
 
 
+
+/* ===================== Vacaciones del personal (carpeta de Drive «VACACIONES») =====================
+   Registro que se abre desde el botón «Vacaciones» de la pestaña Tareas, se ve en su calendario
+   y avisa 15 días y 7 días antes del comienzo de cada período. */
+const VAC_BASE=[{"leg":"14779","n":"FERRARO, MANUEL IGNACIO","dias":14,"desde":"2027-04-19","hasta":"2027-05-02"},{"leg":"14978","n":"SERVITA MOLINA, EDGAR ALBERTO","dias":14,"desde":"2026-11-23","hasta":"2027-12-06"},{"leg":"16453","n":"ESCURRA, IGNACIO","dias":14,"desde":"2027-02-01","hasta":"2027-02-14"},{"leg":"17591","n":"ACOSTA, PABLO EZEQUIEL","dias":21,"desde":"2026-12-21","hasta":"2027-01-10"},{"leg":"18988","n":"NUÑEZ, MARCOS DANIEL","dias":14,"desde":"2027-01-04","hasta":"2027-01-17"},{"leg":"19125","n":"SAIQUITA, JUAN PABLO","dias":28,"desde":"2027-01-25","hasta":"2027-02-21"},{"leg":"19256","n":"ZOTELO, ORLANDO GASTON","dias":14,"desde":"2027-02-15","hasta":"2027-02-28"},{"leg":"19753","n":"BORDENAVE, VALENTIN ARIEL","dias":14,"desde":"2027-01-11","hasta":"2027-01-24"},{"leg":"19980","n":"AGUIRRE, RICARDO ALBERTO","dias":12,"desde":"2027-01-18","hasta":"2027-01-31"},{"leg":"20094","n":"MORENO, NICOLAS AGUSTIN","dias":3,"desde":"2027-02-10","hasta":"2027-02-12"},{"leg":"18447","n":"AGUIRRE, CARLOS FEDERICO","dias":14,"desde":"2027-01-18","hasta":"2027-01-31"}];
+const VACS={folder:'1JoraU4js6R5lDjZf7Vn0pJbjiIMcEEZo',key:'AIzaSyA9EMUq28qjKsitPzFPh2kxHmEYFccZp_Q',ls:'chediack_vacaciones_v2',every:30*60*1000,busy:false,loaded:null};
+let VAC=VAC_BASE,VACM={archivo:'VACACIONES.xlsx',origen:'base',cuando:null,error:''};
+const VAC_HDR=['LEGAJO','APELLIDO Y NOMBRES','DIAS','DESDE','HASTA'];
+const vNorm=x=>String(x==null?'':x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toUpperCase();
+function vISO(v){const p=n=>String(n).padStart(2,'0');
+  if(v instanceof Date&&!isNaN(v))return v.getFullYear()+'-'+p(v.getMonth()+1)+'-'+p(v.getDate());
+  if(typeof v==='number'&&v>20000&&v<80000){const d=new Date(Math.round((v-25569)*864e5));return d.getUTCFullYear()+'-'+p(d.getUTCMonth()+1)+'-'+p(d.getUTCDate());}
+  const t=String(v||'').trim();let m;
+  if((m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)))return m[1]+'-'+p(m[2])+'-'+p(m[3]);
+  if((m=t.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/))){let y=+m[3];if(y<100)y+=2000;return y+'-'+p(m[2])+'-'+p(m[1]);}
+  return null;}
+function vParse(wb){
+  const name=(wb.SheetNames||[]).find(n=>vNorm(n)==='VACACIONES');if(!name)return null;
+  const a=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:true,defval:''});
+  let hr=-1,c0=-1;
+  for(let i=0;i<Math.min(a.length,30)&&hr<0;i++){const r=a[i].map(vNorm);const k=r.indexOf('LEGAJO');
+    if(k>=0&&VAC_HDR.every((x,j)=>r[k+j]===x)){hr=i;c0=k;}}
+  if(hr<0)return null;
+  const out=[];
+  for(let i=hr+1;i<a.length;i++){const r=a[i],leg=String(r[c0]==null?'':r[c0]).trim(),n=String(r[c0+1]||'').trim();
+    if(!leg&&!n)continue;const d0=vISO(r[c0+3]),d1=vISO(r[c0+4]);if(!n||!d0)continue;
+    out.push({leg:leg.replace(/\.0+$/,''),n,dias:+r[c0+2]||0,desde:d0,hasta:d1||''});}
+  return out.length?out:null;}
+
+/* fin real del período: HASTA; si no coincide con los DÍAS (diferencia > 7), se toma DESDE + DÍAS − 1 y se marca para revisar */
+function vacFin(v){const D=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d);},iso=t=>new Date(t).toISOString().slice(0,10);
+  const d0=D(v.desde),porDias=v.dias>0?iso(d0+(v.dias-1)*864e5):v.desde;
+  if(!v.hasta)return {fin:porDias,revisar:v.dias>0?'Falta la fecha HASTA':''};
+  const span=Math.round((D(v.hasta)-d0)/864e5)+1;
+  if(span<1||(v.dias>0&&Math.abs(span-v.dias)>7))return {fin:porDias,revisar:`HASTA (${v.hasta.split('-').reverse().join('/')}) no coincide con ${v.dias} días`};
+  return {fin:v.hasta,revisar:''};}
+function vacList(){return VAC.map(v=>({...v,...vacFin(v)})).sort((a,b)=>a.desde.localeCompare(b.desde)||a.n.localeCompare(b.n));}
+function vacPush(){window.__vacAll=vacList();window.__vacMeta={...VACM};
+  try{const w=FR.tk&&FR.tk.contentWindow;if(w&&w.__tkVac)w.__tkVac(window.__vacAll,window.__vacMeta);}catch(e){}
+  try{avTick();}catch(e){}}
+async function vacSync(force){
+  if(VACS.busy||!window.XLSX)return false;VACS.busy=true;
+  try{const API='https://www.googleapis.com/drive/v3/files';   /* el interceptor de Drive lo resuelve con el conector o el relé */
+    const r=await fetch(`${API}?q=${encodeURIComponent(`'${VACS.folder}' in parents and trashed = false`)}&orderBy=modifiedTime%20desc&pageSize=20&fields=${encodeURIComponent('files(id,name,mimeType,modifiedTime)')}&supportsAllDrives=true&includeItemsFromAllDrives=true&key=${VACS.key}`);
+    if(!r.ok)throw new Error('Drive respondió '+r.status);
+    const files=((await r.json()).files||[]).filter(f=>/spreadsheetml|\.xlsx$/i.test((f.mimeType||'')+' '+(f.name||''))).sort((a,b)=>String(b.modifiedTime).localeCompare(String(a.modifiedTime)));
+    if(!files.length)throw new Error('no hay planillas en la carpeta');
+    for(const f of files.slice(0,5)){const key=f.id+'|'+f.modifiedTime;
+      if(key===VACS.loaded&&!force){VACM={...VACM,cuando:new Date().toISOString(),error:''};vacPush();return true;}
+      const d=await fetch(`${API}/${encodeURIComponent(f.id)}?alt=media&supportsAllDrives=true&key=${VACS.key}`);if(!d.ok)continue;
+      const rows=vParse(XLSX.read(await d.arrayBuffer(),{type:'array',cellDates:true}));if(!rows)continue;
+      VAC=rows;VACS.loaded=key;VACM={archivo:f.name||'VACACIONES.xlsx',origen:'drive',cuando:new Date().toISOString(),mod:f.modifiedTime,error:''};
+      try{localStorage.setItem(VACS.ls,JSON.stringify({key,rows,meta:VACM}));}catch(e){}
+      vacPush();return true;}
+    throw new Error('ninguna planilla tiene la hoja «VACACIONES» con LEGAJO · APELLIDO Y NOMBRES · DIAS · DESDE · HASTA');
+  }catch(e){VACM={...VACM,error:String(e&&e.message||e)};vacPush();return false;}finally{VACS.busy=false;}}
+window.__vacSync=()=>vacSync(true);
+try{const o=JSON.parse(localStorage.getItem(VACS.ls)||'null');if(o&&Array.isArray(o.rows)&&o.rows.length){VAC=o.rows;VACS.loaded=o.key;VACM={...VACM,...(o.meta||{})};}}catch(e){}
+window.__vacAll=vacList();window.__vacMeta={...VACM};
+setTimeout(()=>vacSync(false),2500);setInterval(()=>{if(!document.hidden)vacSync(false);},VACS.every);
 /* ---------- Avisos emergentes: 1 hora antes del vencimiento de tareas y recordatorios ---------- */
 const AV_ANT=60; /* minutos de anticipación */
 const AV={on:true,hora:'18:00',vistos:{}};
@@ -8312,21 +8458,25 @@ const avEsc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;
 function avItems(){const hoy=avHoyISO(),L=[];
   ((DATA.tk&&DATA.tk.tasks)||[]).forEach(t=>{if(t.estado!=='LISTO'&&t.cumplimiento_iso===hoy)L.push({tipo:'tarea',id:String(t.id),fecha:hoy,titulo:t.descripcion||'Tarea',meta:[t.responsable&&t.responsable!=='Sin asignar'?'Resp.: '+t.responsable:'',t.obra&&t.obra!=='Sin obra'?'Obra: '+t.obra:'',t.prioridad==='ALTA'?'Prioridad alta':''].filter(Boolean).join(' · ')});});
   (window.__rcAll||[]).forEach(r=>{if(!r.cumplido&&r.fecha===hoy)L.push({tipo:'rec',id:String(r.id),fecha:hoy,titulo:r.titulo||'Recordatorio',meta:[(window.TIPOS_REC||{})[r.tipo]&&r.tipo!=='otro'?TIPOS_REC[r.tipo]:'',r.asignado?'Asignado: '+r.asignado:''].filter(Boolean).join(' · ')});});
-  L.forEach(x=>{x.vence=avVence(x.fecha);x.desde=x.vence-AV_ANT*60000;x.key=x.tipo+':'+x.id+':'+x.fecha;});return L.sort((a,b)=>a.vence-b.vence);}
-const AV_IC={tarea:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>',rec:'<svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'};
-function avVer(x){if(x.tipo==='rec'){try{__openRecs(x.id);}catch(e){}}else{try{ACT.tk_card(x.id);}catch(e){}}}
-function avFalta(x){const m=Math.max(0,Math.round((x.vence-Date.now())/60000));return m>=60?'Vence en 1 hora':m<=0?'Vence ahora':'Vence en '+m+' min';}
-function avToast(x){const st=$('#avstack');const el=document.createElement('div');el.className='avt'+(x.tipo==='rec'?' rec':'');el.setAttribute('role','alert');el.dataset.key=x.key;
-  el.innerHTML=`<span class="ic">${AV_IC[x.tipo]}</span><span class="k">${x.tipo==='rec'?'Recordatorio':'Tarea'} · <span class="f">${avFalta(x)}</span> (${avHM(x.vence)})</span><button type="button" class="x" aria-label="Cerrar aviso">×</button><span class="t">${avEsc(x.titulo)}</span><span class="m">${avEsc(x.meta||'')}</span><span class="acts"><button type="button" class="pri" data-a="ver">${x.tipo==='rec'?'Abrir recordatorio':'Ver tarea'}</button><button type="button" data-a="pos">Recordar en 15 min</button></span>`;
+  L.forEach(x=>{x.vence=avVence(x.fecha);x.desde=x.vence-AV_ANT*60000;x.key=x.tipo+':'+x.id+':'+x.fecha;});
+  /* vacaciones: aviso 15 días antes y 7 días antes del comienzo */
+  (window.__vacAll||[]).forEach(v=>{const[y,m,d]=v.desde.split('-').map(Number),ini=new Date(y,m-1,d).getTime(),DIA=864e5;
+    [[15,7],[7,0]].forEach(([a,b])=>L.push({tipo:'vac',dias:a,id:v.leg||v.n,fecha:v.desde,titulo:v.n,v,meta:`Del ${v.desde.split('-').reverse().join('/')} al ${v.fin.split('-').reverse().join('/')} · ${v.dias} días`,desde:ini-a*DIA,vence:ini-b*DIA,key:'vac'+a+':'+(v.leg||v.n)+':'+v.desde}));});
+  return L.sort((a,b)=>a.vence-b.vence);}
+const AV_IC={vac:'<svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M4 9c2-4 14-4 16 0"/><path d="M4 9c3-1 5 0 8 0s5-1 8 0"/><path d="M8 21h8"/></svg>',tarea:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>',rec:'<svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'};
+function avVer(x){if(x.tipo==='vac'){inFrame('tk',(d,w)=>{try{w.__tkAbrirVac(x.id);}catch(e){}});return;}if(x.tipo==='rec'){try{__openRecs(x.id);}catch(e){}}else{try{ACT.tk_card(x.id);}catch(e){}}}
+function avFalta(x){if(x.tipo==='vac'){const n=Math.ceil((new Date(x.fecha.split('-').map(Number).join('/')).getTime()-Date.now())/864e5);return n<=0?'Comienzan hoy':n===1?'Comienzan mañana':'Comienzan en '+n+' días';}const m=Math.max(0,Math.round((x.vence-Date.now())/60000));return m>=60?'Vence en 1 hora':m<=0?'Vence ahora':'Vence en '+m+' min';}
+function avToast(x){const st=$('#avstack');const el=document.createElement('div');el.className='avt'+(x.tipo==='rec'?' rec':x.tipo==='vac'?' vac':'');el.setAttribute('role','alert');el.dataset.key=x.key;
+  el.innerHTML=`<span class="ic">${AV_IC[x.tipo]}</span><span class="k">${x.tipo==='vac'?'Vacaciones':x.tipo==='rec'?'Recordatorio':'Tarea'} · <span class="f">${avFalta(x)}</span>${x.tipo==='vac'?'':` (${avHM(x.vence)})`}</span><button type="button" class="x" aria-label="Cerrar aviso">×</button><span class="t">${avEsc(x.titulo)}</span><span class="m">${avEsc(x.meta||'')}</span><span class="acts"><button type="button" class="pri" data-a="ver">${x.tipo==='vac'?'Ver vacaciones':x.tipo==='rec'?'Abrir recordatorio':'Ver tarea'}</button>${x.tipo==='vac'?'':'<button type="button" data-a="pos">Recordar en 15 min</button>'}</span>`;
   el._x=x;const cerrar=()=>{el.remove();avMas();};
   el.querySelector('.x').onclick=cerrar;
   el.querySelector('[data-a=ver]').onclick=()=>{cerrar();avVer(x);};
-  el.querySelector('[data-a=pos]').onclick=()=>{AV.vistos[x.key]=Date.now()+15*60000;avSave();cerrar();};
+  const pb=el.querySelector('[data-a=pos]');if(pb)pb.onclick=()=>{AV.vistos[x.key]=Date.now()+15*60000;avSave();cerrar();};
   st.appendChild(el);avMas();}
 function avMas(){const st=$('#avstack'),ts=[...st.querySelectorAll('.avt')];ts.forEach((t,i)=>t.hidden=i>=4);let m=st.querySelector('.avmas');
   if(ts.length>4){if(!m){m=document.createElement('div');m.className='avmas';st.appendChild(m);}m.textContent='+'+(ts.length-4)+' avisos más';}else if(m)m.remove();}
 function avSistema(L){try{if(!('Notification' in window)||Notification.permission!=='granted')return;if(!document.hidden&&document.hasFocus())return;
-  L.forEach(x=>{const n=new Notification((x.tipo==='rec'?'Recordatorio':'Tarea')+' · vence a las '+avHM(x.vence),{body:x.titulo+(x.meta?'\n'+x.meta:''),tag:x.key,requireInteraction:true});n.onclick=()=>{try{window.focus();}catch(e){}avVer(x);n.close();};});}catch(e){}}
+  L.forEach(x=>{const n=new Notification(x.tipo==='vac'?'Vacaciones · '+avFalta(x).toLowerCase():(x.tipo==='rec'?'Recordatorio':'Tarea')+' · vence a las '+avHM(x.vence),{body:x.titulo+(x.meta?'\n'+x.meta:''),tag:x.key,requireInteraction:true});n.onclick=()=>{try{window.focus();}catch(e){}avVer(x);n.close();};});}catch(e){}}
 function avTick(){const now=Date.now();
   document.querySelectorAll('#avstack .avt').forEach(el=>{const f=el.querySelector('.f');if(f&&el._x)f.textContent=avFalta(el._x);if(el._x&&now>el._x.vence+30*60000){el.remove();avMas();}});
   for(const k in AV.vistos){const p=k.split(':').pop();if(p<avHoyISO())delete AV.vistos[k];}
@@ -8340,7 +8490,7 @@ function avUI(){$('#avBtn').classList.toggle('off',!AV.on);$('#avBtn').title=AV.
   else if(Notification.permission==='granted')s.textContent='Activados: también aparecen cuando el panel está en segundo plano.';
   else if(Notification.permission==='denied')s.textContent='Bloqueados por el navegador; se muestran solo dentro del panel.';
   else{s.innerHTML='Sin activar: solo se ven dentro del panel.<button type="button" id="avPerm">Activar</button>';$('#avPerm').onclick=async()=>{try{await Notification.requestPermission();}catch(e){}avUI();};}
-  const L=avItems(),now=Date.now(),h=$('#avHoy');
+  const L=avItems().filter(x=>x.tipo!=='vac'),now=Date.now(),h=$('#avHoy');
   h.innerHTML=L.length?L.map(x=>`<div class="it${now>=x.vence?' ya':''}"><b>${avHM(x.desde)}</b><span>${x.tipo==='rec'?'Recordatorio':'Tarea'}: ${avEsc(x.titulo)}</span></div>`).join(''):'<div class="vac">No hay tareas ni recordatorios que venzan hoy.</div>';}
 $('#avBtn').onclick=()=>{avUI();$('#avdlg').showModal();};
 $('#avOn').onchange=e=>{AV.on=e.target.checked;avSave();avUI();avTick();};
@@ -8441,33 +8591,6 @@ function renderEq(){
   ch3.update();
 }
 if($('#seg3'))$('#seg3').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode3=b.dataset.m;$('#seg3').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderEq();});
-/* ===== vacaciones del personal (tabla VACACIONES · período 2026) ===== */
-const VAC_BASE=[{"leg": "14779", "n": "FERRARO, MANUEL IGNACIO", "dias": 14, "desde": "2027-04-19", "hasta": "2027-05-02"}, {"leg": "14978", "n": "SERVITA MOLINA, EDGAR ALBERTO", "dias": 14, "desde": "2026-11-23", "hasta": "2027-12-06"}, {"leg": "16453", "n": "ESCURRA, IGNACIO", "dias": 14, "desde": "2027-02-01", "hasta": "2027-02-14"}, {"leg": "17591", "n": "ACOSTA, PABLO EZEQUIEL", "dias": 21, "desde": "2026-12-21", "hasta": "2027-01-10"}, {"leg": "18988", "n": "NUÑEZ, MARCOS DANIEL", "dias": 14, "desde": "2027-01-04", "hasta": "2027-01-17"}, {"leg": "19125", "n": "SAIQUITA, JUAN PABLO", "dias": 28, "desde": "2027-01-25", "hasta": "2027-02-21"}, {"leg": "19256", "n": "ZOTELO, ORLANDO GASTON", "dias": 14, "desde": "2027-02-15", "hasta": "2027-02-28"}, {"leg": "19753", "n": "BORDENAVE, VALENTIN ARIEL", "dias": 14, "desde": "2027-01-11", "hasta": "2027-01-24"}, {"leg": "19980", "n": "AGUIRRE, RICARDO ALBERTO", "dias": 12, "desde": "2027-01-18", "hasta": "2027-01-31"}, {"leg": "20094", "n": "MORENO, NICOLAS AGUSTIN", "dias": 3, "desde": "2027-02-10", "hasta": "2027-02-12"}, {"leg": "18447", "n": "AGUIRRE, CARLOS FEDERICO", "dias": 14, "desde": "2027-01-18", "hasta": "2027-01-31"}];
-let VAC=VAC_BASE;
-/* Sincronización silenciosa con la carpeta de Drive de vacaciones (sin indicadores en pantalla).
-   Formato admitido: hoja «VACACIONES» con la fila de títulos LEGAJO · APELLIDO Y NOMBRES · DIAS · DESDE · HASTA */
-const VACS={folder:'1JoraU4js6R5lDjZf7Vn0pJbjiIMcEEZo',key:'AIzaSyA9EMUq28qjKsitPzFPh2kxHmEYFccZp_Q',ls:'chediack_vacaciones_v1',every:30*60*1000,busy:false,loaded:null};
-const VAC_HDR=['LEGAJO','APELLIDO Y NOMBRES','DIAS','DESDE','HASTA'];
-const vNorm=x=>String(x==null?'':x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toUpperCase();
-function vISO(v){const p=n=>String(n).padStart(2,'0');
-  if(v instanceof Date&&!isNaN(v))return v.getFullYear()+'-'+p(v.getMonth()+1)+'-'+p(v.getDate());
-  if(typeof v==='number'&&v>20000&&v<80000){const d=new Date(Math.round((v-25569)*864e5));return d.getUTCFullYear()+'-'+p(d.getUTCMonth()+1)+'-'+p(d.getUTCDate());}
-  const t=String(v||'').trim();let m;
-  if((m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)))return m[1]+'-'+p(m[2])+'-'+p(m[3]);
-  if((m=t.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/))){let y=+m[3];if(y<100)y+=2000;return y+'-'+p(m[2])+'-'+p(m[1]);}
-  return null;}
-function vParse(wb){
-  const name=(wb.SheetNames||[]).find(n=>vNorm(n)==='VACACIONES');if(!name)return null;
-  const a=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:true,defval:''});
-  let hr=-1,c0=-1;
-  for(let i=0;i<Math.min(a.length,30)&&hr<0;i++){const r=a[i].map(vNorm);const k=r.indexOf('LEGAJO');
-    if(k>=0&&VAC_HDR.every((x,j)=>r[k+j]===x)){hr=i;c0=k;}}
-  if(hr<0)return null;
-  const out=[];
-  for(let i=hr+1;i<a.length;i++){const r=a[i],leg=String(r[c0]==null?'':r[c0]).trim(),n=String(r[c0+1]||'').trim();
-    if(!leg&&!n)continue;const d0=vISO(r[c0+3]),d1=vISO(r[c0+4]);if(!n||!d0)continue;
-    out.push({leg:leg.replace(/\.0+$/,''),n,dias:+r[c0+2]||0,desde:d0,hasta:d1||''});}
-  return out.length?out:null;}
 /* Relay propio de Drive (Google Apps Script): se usa fuera de claude.ai cuando hay URL configurada.
    Necesario en redes que bloquean googleapis.com. */
 window.__DRIVE_RELAY=(()=>{const URL_RELAY='https://script.google.com/macros/s/AKfycbzFUP3qwtYDrBOZ14N3BFpbqM4mvwHYjaXJcPx1MLtGH7P-Gvrg7i3aX4xJyY-eXtT-HQ/exec',CLAVE_RELAY='chediack-sector-electrico';
@@ -8475,57 +8598,8 @@ window.__DRIVE_RELAY=(()=>{const URL_RELAY='https://script.google.com/macros/s/A
   try{const m=location.hash.match(/^#relay=(.+)$/);if(m){const v=decodeURIComponent(m[1]).trim();if(/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(v))localStorage.setItem('chediack_drive_relay',v);else if(v==='no')localStorage.removeItem('chediack_drive_relay');history.replaceState(null,'',location.pathname+location.search);}}catch(e){}
   let u=URL_RELAY;try{u=localStorage.getItem('chediack_drive_relay')||u;}catch(e){}
   return u?{url:u,clave:CLAVE_RELAY}:null;})();
-/* conector de Drive de claude.ai: el objeto claude puede tardar en aparecer */
-let __mcpP=null;
-function mcpNS(){return __mcpP||(__mcpP=(async()=>{if(location.protocol==='file:')return null;
-  for(let i=0;i<40&&!(window.claude&&typeof window.claude.use==='function');i++)await new Promise(r=>setTimeout(r,100));
-  try{return window.claude&&typeof window.claude.use==='function'?await window.claude.use('mcp'):null;}catch(e){return null;}})());}
-async function vacSync(){
-  if(VACS.busy||!window.XLSX)return;VACS.busy=true;
-  try{
-    let m=null;try{m=await mcpNS();}catch(e){m=null;}
-    let files;
-    if(m){const r=await m.callTool('Google Drive','search_files',{query:`parentId = '${VACS.folder}' and trashed = false`,orderBy:'modifiedTime desc',pageSize:20,excludeContentSnippets:true},{cache:false});
-      let p=r&&r.payload;if(typeof p==='string'){try{p=JSON.parse(p);}catch(e){p=null;}}files=p&&p.files;
-      if(!files)for(const b of (r&&r.content)||[]){if(b.type==='text'){try{const j=JSON.parse(b.text);if(Array.isArray(j.files)){files=j.files;break;}}catch(e){}}}}
-    else{const API='https://www.googleapis.com/drive/v3/files';
-      const r=await fetch(`${API}?q=${encodeURIComponent(`'${VACS.folder}' in parents and trashed = false`)}&orderBy=modifiedTime%20desc&pageSize=20&fields=${encodeURIComponent('files(id,name,mimeType,modifiedTime)')}&supportsAllDrives=true&includeItemsFromAllDrives=true&key=${VACS.key}`);
-      if(!r.ok)return;files=(await r.json()).files;}
-    const cand=(files||[]).filter(f=>f.mimeType==='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'||/\.xlsx$/i.test(f.name||f.title||''))
-      .sort((a,b)=>String(b.modifiedTime).localeCompare(String(a.modifiedTime)));
-    for(const f of cand.slice(0,5)){
-      const key=f.id+'|'+f.modifiedTime;if(key===VACS.loaded)return;
-      let wb;
-      try{if(m){const r=await m.callTool('Google Drive','download_file_content',{fileId:f.id},{cache:false});
-          const find=(o,d)=>{if(d>6||o==null)return null;if(typeof o==='string'){const s=o.replace(/\s+/g,'');return s.startsWith('UEsDB')&&s.length>100?s:null;}
-            if(typeof o==='object'){for(const k in o){const x=find(o[k],d+1);if(x)return x;}}return null;};
-          const b64=find(r,0);if(!b64)continue;wb=XLSX.read(b64,{type:'base64',cellDates:true});}
-        else{const r=await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(f.id)}?alt=media&supportsAllDrives=true&key=${VACS.key}`);if(!r.ok)continue;
-          wb=XLSX.read(await r.arrayBuffer(),{type:'array',cellDates:true});}}catch(e){continue;}
-      const rows=vParse(wb);if(!rows)continue;
-      VAC=rows;VACS.loaded=key;try{localStorage.setItem(VACS.ls,JSON.stringify({key,rows}));}catch(e){}
-      renderVac();return;}
-  }catch(e){}finally{VACS.busy=false;}
-}
-try{const o=JSON.parse(localStorage.getItem(VACS.ls)||'null');if(o&&Array.isArray(o.rows)&&o.rows.length){VAC=o.rows;VACS.loaded=o.key;}}catch(e){}
-setTimeout(vacSync,1500);setInterval(()=>{if(!document.hidden)vacSync();},VACS.every);
-function renderVac(){
-  const el=$('#vacal');const hoy=new Date();hoy.setHours(0,0,0,0);
-  const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
-  const nom=s=>s.split(',').map(x=>x.trim()).reverse().join(' ').toLowerCase().replace(/(^|\s)\S/g,m=>m.toUpperCase());
-  const prox=VAC.map(v=>({...v,d0:D(v.desde)})).filter(v=>v.d0>=hoy).sort((a,b)=>a.d0-b.d0);
-  if(!prox.length){el.hidden=true;return;}
-  const f=prox[0].d0,mismos=prox.filter(v=>+v.d0===+f),sig=prox.find(v=>+v.d0>+f);
-  const dd=Math.round((f-hoy)/864e5),cuando=dd===0?'hoy':dd===1?'mañana':`en ${dd} días`;
-  if(dd>7){el.hidden=true;return;}
-  const fecha=f.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const tone=dd<=7?'warn':'info';
-  el.className='alert vacal '+tone;el.hidden=false;
-  el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg><div>
-    <p class="src">Próximas vacaciones · ${cuando}</p>
-    <p><b>${fecha.charAt(0).toUpperCase()+fecha.slice(1)}</b> · ${mismos.map(v=>`<b>${esc(nom(v.n))}</b> (leg. ${esc(v.leg)}, ${v.dias} días)`).join(' y ')}</p>
-    ${sig?`<p>Después: ${esc(nom(sig.n))}, desde el ${fdi(sig.desde)}.</p>`:''}</div>`;
-}
+/* (se quitó el módulo de vacaciones del personal y su sincronización con Drive) */
+try{localStorage.removeItem('chediack_vacaciones_v1');}catch(e){}
 function renderGe(){
   const host=$('#homeGe');if(!host)return;const d=DATA.ge;
   if(!d){host.innerHTML=`<div class="card kpi"><div class="top"><div class="ico">${ico('bolt')}</div></div><div class="lbl">Grupos fuera de servicio</div><div class="val num ph">—</div><div class="sec">Cargando mapa de grupos…</div><div class="gebar"></div></div>`;return;}
@@ -8628,7 +8702,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&tbDrag)tbEnd(false,e);});
 function renderHome(){
   renderBoard();
   requestAnimationFrame(()=>{if(typeof verifyCharts==='function'&&current==='inicio')verifyCharts(0);});
-  renderVac();renderGe();renderPres();renderRec();
+  renderGe();renderPres();renderRec();
   const d=DATA.ot,h=$('#homeKpis');
   const pcCard=()=>{const p=DATA.pc;if(!p)return `<div class="card kpi"><div class="top"><div class="ico">${ico('box')}</div></div><div class="lbl">Ítems pendientes</div><div class="val num ph">—</div><div class="sec">Cargando pedidos de compra…</div>${spark([],'var(--accent)')}</div>`;
     return `<div class="card kpi" role="button" tabindex="0" data-act="pc" title="Abrir Pedidos de compra"><div class="top"><div class="ico">${ico('box')}</div></div><div class="lbl">Ítems pendientes</div><div class="val num">${f0(p.total)}</div><div class="sec">${f0(p.pcs)} ${p.pcs===1?'pedido':'pedidos'} de compra</div>${spark(p.spTotal||[],'var(--accent)')}</div>`;};
