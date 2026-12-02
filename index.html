@@ -8424,13 +8424,9 @@ function vParse(wb){
     out.push({leg:leg.replace(/\.0+$/,''),n,dias:+r[c0+2]||0,desde:d0,hasta:d1||'',notas:cn>=0?String(r[cn]==null?'':r[cn]).trim():''});}
   return out.length?out:null;}
 
-/* fin real del período: HASTA; si no coincide con los DÍAS (diferencia > 7), se toma DESDE + DÍAS − 1 y se marca para revisar */
-function vacFin(v){const D=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d);},iso=t=>new Date(t).toISOString().slice(0,10);
-  const d0=D(v.desde),porDias=v.dias>0?iso(d0+(v.dias-1)*864e5):v.desde;
-  if(!v.hasta)return {fin:porDias,revisar:v.dias>0?'Falta la fecha HASTA':''};
-  const span=Math.round((D(v.hasta)-d0)/864e5)+1;
-  if(span<1||(v.dias>0&&Math.abs(span-v.dias)>7))return {fin:porDias,revisar:`HASTA (${v.hasta.split('-').reverse().join('/')}) no coincide con ${v.dias} días`};
-  return {fin:v.hasta,revisar:''};}
+/* fin del período: la fecha HASTA tal como está en el listado (sin correcciones). Solo si falta HASTA se usa DESDE + DÍAS − 1. */
+function vacFin(v){if(v.hasta)return {fin:v.hasta,revisar:''};
+  const[y,m,d]=v.desde.split('-').map(Number),t=Date.UTC(y,m-1,d)+Math.max(0,(v.dias||1)-1)*864e5;return {fin:new Date(t).toISOString().slice(0,10),revisar:''};}
 function vacList(){return VAC.map(v=>({...v,...vacFin(v)})).sort((a,b)=>a.desde.localeCompare(b.desde)||a.n.localeCompare(b.n));}
 function vacPush(){window.__vacAll=vacList();window.__vacMeta={...VACM};
   try{const w=FR.tk&&FR.tk.contentWindow;if(w&&w.__tkVac)w.__tkVac(window.__vacAll,window.__vacMeta);}catch(e){}
