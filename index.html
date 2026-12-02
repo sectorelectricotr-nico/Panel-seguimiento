@@ -421,7 +421,7 @@ window.__abrirEditorTarea=function(t,L,aplicar){
    '<label>Solicitante<input name="solicitante" list="ted-solic" maxlength="80" value="'+E(t.solicitante)+'"></label>'+
    '<label>Responsable<select name="responsable"><option value="">Sin asignar</option>'+pers.map(function(p){return '<option value="'+E(p)+'"'+(p===r?' selected':'')+'>'+E(p)+'</option>';}).join('')+'</select></label>'+
    '<label>Prioridad<select name="prioridad">'+opt(PRI,t.prioridad||'SIN ASIGNAR')+'</select></label>'+
-   '<label>Estado<select name="estado">'+opt(EST,t.estado||'NO INICIADO')+'</select></label>'+
+   '<label>Estado<select name="estado">'+opt(t.estado==='PAPELERA'?EST.concat([['PAPELERA','Papelera']]):EST,t.estado||'NO INICIADO')+'</select></label>'+
    '<label>Pedido de compra<input name="pedido_compra" maxlength="40" value="'+E(t.pedido_compra)+'"></label>'+
    '<label>Fecha de solicitud<input name="solicitud_iso" type="date" value="'+E(t.solicitud_iso)+'"></label>'+
    '<label>Fecha de cumplimiento<input name="cumplimiento_iso" type="date" value="'+E(t.cumplimiento_iso)+'"></label>'+
@@ -4121,6 +4121,36 @@ a.ch-btn{text-decoration:none;display:inline-flex;align-items:center}
 .vexc{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:6px;border-radius:50%;background:var(--bad);color:#fff;font-size:11px;font-weight:800;line-height:1;vertical-align:1px;cursor:help}
 .dlg-vac td.vnota{font-size:12.5px;color:var(--fg2,var(--fg));max-width:220px}
 .cal-chip.cal-vac .vexc{width:14px;height:14px;font-size:10px;margin-left:4px}
+:root{--st-pap:#7B8794}
+.ch-col.t-pap{--tone:var(--st-pap);--soft:rgba(123,135,148,.12)}
+.ch-col.t-pap>header .ico svg{width:15px;height:15px;fill:none;stroke:var(--st-pap);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ch-col.t-pap>header{cursor:pointer}
+.pap-tg{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:8px;width:28px;height:28px;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.pap-tg:hover{color:var(--fg);border-color:var(--tone)}
+.pap-tg svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.ch-board:not(.pap-off) .pap-tg svg{transform:rotate(180deg)}
+.ch-board.lst-off.pap-off{grid-template-columns:58px repeat(3,minmax(0,1fr)) 58px}
+.ch-board.lst-off:not(.pap-off){grid-template-columns:repeat(4,minmax(0,1fr)) 58px}
+.ch-board:not(.lst-off).pap-off{grid-template-columns:58px repeat(4,minmax(0,1fr))}
+.ch-board:not(.lst-off):not(.pap-off){grid-template-columns:repeat(5,minmax(0,1fr))}
+.ch-board.pap-off .ch-col.t-pap{cursor:pointer;align-self:stretch}
+.ch-board.pap-off .ch-col.t-pap>header{flex-direction:column;gap:12px;padding:12px 6px;border-bottom:0;box-shadow:inset 0 3px 0 var(--tone);flex:1;justify-content:flex-start}
+.ch-board.pap-off .ch-col.t-pap>header h3{writing-mode:vertical-rl;transform:rotate(180deg);flex:none;font-size:14px;white-space:nowrap}
+.ch-board.pap-off .ch-col.t-pap>header .pap-tg{order:-1}
+.ch-board.pap-off .ch-col.t-pap>.ch-cards{display:none}
+.ch-board.pap-off .ch-col.t-pap:hover>header{background:var(--soft)}
+@media (max-width:700px){.ch-board.pap-off .ch-col.t-pap{flex:0 0 58px}}
+.pap-cfg{display:flex;flex-direction:column;gap:8px;padding:10px 12px;margin-bottom:10px;border:1px dashed var(--line);border-radius:12px;background:var(--surface);font-size:12.5px}
+.pap-cfg label{display:flex;flex-direction:column;gap:4px;font-weight:600;color:var(--fg2,var(--fg))}
+.pap-cfg select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--fg)}
+.pap-cfg p{margin:0;color:var(--muted);font-size:12px;line-height:1.4}
+.pap-cfg .pap-vac{align-self:flex-start;font:inherit;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:9px;border:1px solid var(--bad);background:var(--surface);color:var(--bad);cursor:pointer}
+.pap-cfg .pap-vac:hover{background:var(--bad-soft)}.pap-cfg .pap-vac:disabled{opacity:.5;cursor:default}
+.ch-card.en-pap{opacity:.85;border-left-color:var(--st-pap)}
+.pap-pie{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+.pap-pie .pap-cuando{flex:1 1 100%}.pap-pie .pap-cuando b{color:var(--bad);font-weight:600}
+.pap-pie button{font:inherit;font-size:12px;font-weight:600;padding:4px 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.pap-pie button.pap-res:hover{border-color:var(--accent2)}.pap-pie button.pap-del{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}.pap-pie button.pap-del:hover{background:var(--bad-soft)}
 .tk-edbtn{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:11.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid transparent;border-radius:8px;padding:2px 8px;cursor:pointer}.tk-edbtn:hover{border-color:var(--accent2)}.tk-edbtn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"></head>
@@ -4268,6 +4298,7 @@ window.fetch=async function(u,o){const s=String(u&&u.url||u);
 
   <div class="sect"><div><h2><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>Tablero de tareas</h2></div></div>
   <section class="ch-board lst-off" aria-label="Tablero de tareas">
+    <div class="ch-col t-pap" data-col="PAPELERA"><header><button type="button" class="pap-tg" id="pap-tg" aria-expanded="false" title="Mostrar la papelera"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><h3>Papelera</h3><span class="ch-cnt">—</span></header><div class="ch-cards"></div></div>
     <div class="ch-col t-no" data-col="NO INICIADO"><header><span class="ico"><i></i></span><h3>No iniciado</h3><span class="ch-cnt">—</span></header><div class="ch-cards"></div></div>
     <div class="ch-col t-curso" data-col="EN CURSO"><header><span class="ico"><i></i></span><h3>En curso</h3><span class="ch-cnt">—</span></header><div class="ch-cards"></div></div>
     <div class="ch-col t-det" data-col="DETENIDO"><header><span class="ico"><i></i></span><h3>Detenido</h3><span class="ch-cnt">—</span></header><div class="ch-cards"></div></div>
@@ -4309,8 +4340,8 @@ window.fetch=async function(u,o){const s=String(u&&u.url||u);
 const TAREAS_INCLUIDAS = [{"id":"F4","fila":4,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"RN36 CBA","solicitante":"ROMULO BRUNNER","descripcion":"REVISION DE TENSADORAS PARA VIGAS","pedido_compra":null,"estado":"LISTO","responsable":"Carrasco Agustín","fecha_solicitud":"05 DE ENERO 2026","fecha_cumplimiento":null,"observaciones":"SE ENVIARON A PROVEEDOR PARA REVISION","solicitud_iso":null,"cumplimiento_iso":null},{"id":"F5","fila":5,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"ANILLO PAMPA","solicitante":"CARLOS DEZOTTI","descripcion":"REPARACION DE PLANTA DE HORMIGON 18-2000","pedido_compra":null,"estado":"LISTO","responsable":"Carrasco Agustín","fecha_solicitud":"01/12/2025","fecha_cumplimiento":null,"observaciones":"4 MODULOS DOBLES DE DORMITORIOS, 1 MODULO OFICINA 4, OFICINA HAY 3 DOBLES.","solicitud_iso":"2025-12-01","cumplimiento_iso":null},{"id":"F6","fila":6,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"ANILLO PAMPA","solicitante":"DAMIAN PIPAROLA","descripcion":"MEDICION Y PUNTOS DE GPS DE CATEOS AUSA","pedido_compra":null,"estado":"LISTO","responsable":"Ignacio Escurra","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":"ESPERA DE CONFIRMACION DE JUAN PIGNATA","solicitud_iso":null,"cumplimiento_iso":null},{"id":"F7","fila":7,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"LICITACION","solicitante":"DANIEL TORRES","descripcion":"RELEVAMIENTO ILUMINACION ACCESOS SUR CAPITAL (RICHIERI , BALBIN, 205)","pedido_compra":null,"estado":"LISTO","responsable":"Servitá Edgar","fecha_solicitud":"VIERNES 09-01-2026","fecha_cumplimiento":null,"observaciones":"SE INICIA EL MARTES 13 DE ENERO","solicitud_iso":"2026-01-09","cumplimiento_iso":null},{"id":"F8","fila":8,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"AU RN19 CBA","solicitante":"JUAN ARAOZ","descripcion":"MODIFICACION PARA CORRIMIENTO DE CABINA CEDARAPIDS 10-070","pedido_compra":null,"estado":"DETENIDO","responsable":"Zotelo Gastón","fecha_solicitud":"VIERNES 09-01-2026","fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":"2026-01-09","cumplimiento_iso":null},{"id":"F9","fila":9,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"RP43 LAS OVEJAS","solicitante":"GASTON DINCA","descripcion":"CONEXIÓN DE ZARANDA FERRONI 11-230","pedido_compra":null,"estado":"LISTO","responsable":"Pablo Saiquita","fecha_solicitud":"JUEVES 07-01-2026","fecha_cumplimiento":"SABADO 10-01-2026","observaciones":null,"solicitud_iso":"2026-01-07","cumplimiento_iso":"2026-01-10"},{"id":"F10","fila":10,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"RP43 LAS OVEJAS","solicitante":"GASTON DINCA","descripcion":"INSTALACION DE CAMARAS DE MONITOREO PLANTA HORMIGON Y TRITURACION","pedido_compra":null,"estado":"DETENIDO","responsable":"Pablo Saiquita","fecha_solicitud":"07/01/2026","fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":"2026-01-07","cumplimiento_iso":null},{"id":"F11","fila":11,"ot_equipo":"","ot_servicio":"22941","prioridad":"SIN ASIGNAR","obra":"ANILLO PAMPA","solicitante":"DAMIAN PIPAROLA","descripcion":"PREPARACION GENERADOR 09-870 220kva","pedido_compra":null,"estado":"LISTO","responsable":"Cavero José","fecha_solicitud":"01/12/2025","fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":"2025-12-01","cumplimiento_iso":null},{"id":"F12","fila":12,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"ANILLO PAMPA","solicitante":"DAMIAN PIPAROLA","descripcion":"PREPARACION GENERADOR 09-","pedido_compra":null,"estado":"EN CURSO","responsable":"Cavero José","fecha_solicitud":"01/12/2025","fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":"2025-12-01","cumplimiento_iso":null},{"id":"F13","fila":13,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"ANILLO PAMPA","solicitante":"DAMIAN PIPAROLA","descripcion":"RE-UBICACIÓN GENERADORES PARA CATEOS 09-720 09-1020","pedido_compra":null,"estado":"LISTO","responsable":"Cavero José","fecha_solicitud":"VIERNES 09-01-2026","fecha_cumplimiento":null,"observaciones":"SE SOLICITA A DAVID FUENTES EL ENVIO DE LOS EQUIPOS A TR PARA REVISION Y ENTREGA A PAMPA","solicitud_iso":"2026-01-09","cumplimiento_iso":null},{"id":"F14","fila":14,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"CENTRAL","solicitante":"GABRIELA CORBO","descripcion":"BAJAR LA RESISTENCIA DE PUESTA A TIERRA EN 3 PUNTOS DE MARTINEZ","pedido_compra":null,"estado":"LISTO","responsable":"Zotelo Gastón","fecha_solicitud":"VIERNES 16-01-2026","fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":"2026-01-16","cumplimiento_iso":null},{"id":"F15","fila":15,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"BASE CORDOBA","solicitante":"JUAN ARAOZ","descripcion":"RE - UBICACIÓN DE GENERADOR Y NUEVA ALIMENTACION DE TABLEROS EN BASE CORDOBA","pedido_compra":null,"estado":"DETENIDO","responsable":"Vallejos Daniel","fecha_solicitud":"VIERNES 16-01-2026","fecha_cumplimiento":null,"observaciones":"MAYO FECHA POSIBLE DE ENTREGA","solicitud_iso":"2026-01-16","cumplimiento_iso":null},{"id":"F16","fila":16,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"LAS OVEJAS","solicitante":"GASTON DINCA","descripcion":"MONTAJE DE CAMARAS DE 18-1700","pedido_compra":null,"estado":"LISTO","responsable":"Tecerizado","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F17","fila":17,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"AU RN19 CBA","solicitante":"DAVID FUENTES","descripcion":"MONTAJE DE CAMARAS DE 18-1280","pedido_compra":null,"estado":"LISTO","responsable":"Carrasco Agustín","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F18","fila":18,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"CENTRAL","solicitante":"EDGAR SERVITA","descripcion":"ARRANQUE ESCALONADO DE AIRES CENTRAL","pedido_compra":null,"estado":"DETENIDO","responsable":"Servitá Edgar","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F19","fila":19,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"AU RN19 CBA","solicitante":"DAVID FUENTES","descripcion":"PUESTA EN MARCHA DE PLANTA DE ASFALTO CEDARAPIDS","pedido_compra":null,"estado":"LISTO","responsable":"Zotelo Gastón","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F20","fila":20,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"ANILLO PAMPA","solicitante":"DAMIAN PIPAROLA","descripcion":"CALCULO DE POTENCIA OBRADOR PAMPA","pedido_compra":null,"estado":"LISTO","responsable":"Sin asignar","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F21","fila":21,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"ANILLO PAMPA","solicitante":"DAMIAN PIPAROLA","descripcion":"SOLICITUD DE MATERIALES Y ARMADO DE TABLEROS DE PAMPA","pedido_compra":null,"estado":"LISTO","responsable":"Vallejos Daniel","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F22","fila":22,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"ANILLO PAMPA","solicitante":"DAMIAN PIPAROLA","descripcion":"CONEXIÓN DE OBRADOR","pedido_compra":null,"estado":"LISTO","responsable":"Vallejos Daniel","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F23","fila":23,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"Sin obra","solicitante":"JUAN ARAOZ","descripcion":"TABLERO PARA AGITADORES PLANTA CMI","pedido_compra":null,"estado":"LISTO","responsable":"Sin asignar","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F24","fila":24,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"BASE CORDOBA","solicitante":"JUAN PIGNATA","descripcion":"RELEVAMIENTO PARA NUEVO TABLERO DE ALIMENTACION DE BASE CORDOBA (JORGE SIMON)","pedido_compra":null,"estado":"DETENIDO","responsable":"Carrasco Agustín","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F25","fila":25,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"RN34 JUJUY","solicitante":"JUAN CABUTTI","descripcion":"RECONEXION DE IMPACTOR / SENSOR DE CAVIDAD EN EL CONO 36","pedido_compra":null,"estado":"LISTO","responsable":"Zotelo Gastón","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F26","fila":26,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"AU RN19 CBA","solicitante":"JUAN CABUTTI","descripcion":"VER SISTEMA DE DESPACHO DE COMBUSTIBLE ALTERNATIVO PARA LA 19","pedido_compra":null,"estado":"EN CURSO","responsable":"Servitá Edgar","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F27","fila":27,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"RP34 ALTAS CUMBRES","solicitante":"EDGAR SERVITA","descripcion":"PEDIR CONECTORES PARA MODIFICACION DEL SISTEMA DE CONEXIÓN EN MARINI MAX160","pedido_compra":null,"estado":"LISTO","responsable":"Zotelo Gastón","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F28","fila":28,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"RP43 LAS OVEJAS","solicitante":"JOSE LUIS REINA","descripcion":"RE CONEXIÓN DE SISTEMA DE PESAJE EN PLANTA TRITURACION 11-240","pedido_compra":null,"estado":"LISTO","responsable":"Pablo Saiquita","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F29","fila":29,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"AU RN19 CBA","solicitante":"MATIAS GIACHINNO","descripcion":"CONEXIÓN DE NUEVO SILO Y SINFÍN EN PLANTA DE HORMIGON 19","pedido_compra":null,"estado":"LISTO","responsable":"Zotelo Gastón","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F30","fila":30,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"ANILLO PAMPA","solicitante":"DAMIAN PIPAROLA","descripcion":"MONTAJE DE PLANTA 18-200 0","pedido_compra":null,"estado":"LISTO","responsable":"Pablo Saiquita","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F31","fila":31,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"RP7 NEUQUEN","solicitante":"JUAN CABUTTI","descripcion":"SISTEMA DE TELEMETRIA EN TANQUES DE COMBUSTIBLE","pedido_compra":null,"estado":"EN CURSO","responsable":"Sin asignar","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F32","fila":32,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"TALLER RODRIGUEZ","solicitante":"EDGAR SERVITA","descripcion":"SISTEMA DE TELEMETRIA EN GE","pedido_compra":null,"estado":"EN CURSO","responsable":"Cavero José","fecha_solicitud":null,"fecha_cumplimiento":"QUALIX","observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F33","fila":33,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"AU RN19 CBA","solicitante":"DANIEL ALESSO","descripcion":"AUTOMATIZACION EN RECIRCULACION DE COMBUSTIBLE B100 Y B20","pedido_compra":null,"estado":"NO INICIADO","responsable":"Sin asignar","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F34","fila":34,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"RN34 JUJUY / RP43 OVEJAS","solicitante":"JAVIER CHASCO","descripcion":"INSTALACION DE SISTEMA DE MEDICION DE VOLUMEN EN CONO 45 Y 36 DE TRITURACION","pedido_compra":null,"estado":"LISTO","responsable":"Zotelo Gastón","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F35","fila":35,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"TALLER RODRIGUEZ","solicitante":"EDGAR SERVITA","descripcion":"RECUPERACION DE EQUIPOS COMPRESORES DE OBRA","pedido_compra":null,"estado":"EN CURSO","responsable":"Cavero José","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F36","fila":36,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"ANILLO PAMPA","solicitante":"DAMIAN PIPAROLA","descripcion":"RECUPERCION DE SISTEMA DE IZAJE EN TOLVA","pedido_compra":null,"estado":"LISTO","responsable":"Pablo Saiquita","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F37","fila":37,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"ANILLO PAMPA","solicitante":"DAMIAN PIPAROLA","descripcion":"EQUIPOS DE MONITOREO EN OBRADOR PAMPA","pedido_compra":null,"estado":"LISTO","responsable":"Tecerizado","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F38","fila":38,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"ANILLO PAMPA","solicitante":"DAMIAN PIPAROLA","descripcion":"SISTEMA DE TIME LAPSE PAMPA","pedido_compra":null,"estado":"DETENIDO","responsable":"Servitá Edgar","fecha_solicitud":null,"fecha_cumplimiento":"INTERVAL","observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F39","fila":39,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"AU RN19 CBA","solicitante":"ROMULO BRUNNER","descripcion":"MODIFICACION DE CIRCUITO DE FINOS EN PLANTAS DE ASFALTO Y REINSTALACION DE CAUDALIMETRO","pedido_compra":null,"estado":"LISTO","responsable":"Pablo Saiquita","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F40","fila":40,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"TALLER RODRIGUEZ","solicitante":"GABRIEL BUJONES","descripcion":"NUEVO ESQUEMA CONTENEDOR LABORATORIO OBRA YPF","pedido_compra":null,"estado":"LISTO","responsable":"Ignacio Escurra","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F41","fila":41,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"RP7 NEUQUEN","solicitante":"JUAN CABUTTI","descripcion":"INSTALACION ELECTRICA DE CONTENDOR LABORATORIO NEUQUEN","pedido_compra":null,"estado":"LISTO","responsable":"Zotelo Gastón","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":"balluff","solicitud_iso":null,"cumplimiento_iso":null},{"id":"F42","fila":42,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"TALLER RODRIGUEZ","solicitante":"EDGAR SERVITA","descripcion":"CAPACITACION BA4 AEA ELECTRICOS","pedido_compra":null,"estado":"EN CURSO","responsable":"Sin asignar","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F43","fila":43,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"BASE CORDOBA","solicitante":"JUAN ARAOZ","descripcion":"RECTIFICACION DE CAMARAS EN BASE CORDOBA","pedido_compra":null,"estado":"LISTO","responsable":"Sin asignar","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F44","fila":44,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"ANILLO PAMPA","solicitante":"DAMIAN PIPAROLA","descripcion":"INSTALACION DE BALANZA URUGUAY PAMPA","pedido_compra":null,"estado":"LISTO","responsable":"Tecerizado","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F45","fila":45,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"RP7 NEUQUEN","solicitante":"JUAN CABUTTI","descripcion":"DISEÑO , PLANIMETRIA E INSTALACION ELECTRICA CONTENEDOR LABORATORIO","pedido_compra":null,"estado":"LISTO","responsable":"Ignacio Escurra","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F46","fila":46,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"PREFABRICADOS RODRIGUEZ","solicitante":"MARIANO SUAREZ","descripcion":"FABRICACION DE TABLERO MAQUINA CORTE PIPING","pedido_compra":null,"estado":"LISTO","responsable":"Zotelo Gastón","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F47","fila":47,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"RP7 NEUQUEN","solicitante":"GASTON DINCA","descripcion":"LAYOUT DE OBRADOR RP7 NEUQUEN","pedido_compra":null,"estado":"LISTO","responsable":"Ignacio Escurra","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F48","fila":48,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"AU RN19 CBA","solicitante":"ROMULO BRUNNER","descripcion":"INSTALACION DE AGITADORES (TABLERO) RP19 TERCER TANQUE","pedido_compra":null,"estado":"LISTO","responsable":"Sin asignar","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F49","fila":49,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"RP34 JUJUY","solicitante":"JOSE LUIS REINA","descripcion":"INTERVENCION TESAB 1200 PROBLEMAS SENSOR DEL SETTING (MAGTROL DI511)","pedido_compra":null,"estado":"LISTO","responsable":"Gonzalo Beron","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F50","fila":50,"ot_equipo":"","ot_servicio":"","prioridad":"MEDIA","obra":"RP7 NEUQUEN","solicitante":"GASTON DINCA","descripcion":"INSTALACION DE PLANTA 18-1110 NQN","pedido_compra":null,"estado":"EN CURSO","responsable":"Pablo Saiquita","fecha_solicitud":"01/09/2026","fecha_cumplimiento":"24/09/2026","observaciones":null,"solicitud_iso":"2026-09-01","cumplimiento_iso":"2026-09-24"},{"id":"F51","fila":51,"ot_equipo":"","ot_servicio":"","prioridad":"BAJA","obra":"RP34 ALTAS CUMBRES","solicitante":"MATIAS GIACHINNO","descripcion":"DESVINCULACION DE PLANTA MARINI 10-610","pedido_compra":null,"estado":"LISTO","responsable":"Araoz Juan","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F52","fila":52,"ot_equipo":"","ot_servicio":"","prioridad":"BAJA","obra":"TALLER BASE CORDOBA","solicitante":"JUAN ARAOZ","descripcion":"PROYECTO MODIFICACION ELECTRICA EN CABINA 10-610","pedido_compra":null,"estado":"EN CURSO","responsable":"Pablo Saiquita","fecha_solicitud":"13/07/2026","fecha_cumplimiento":"04/01/2027","observaciones":null,"solicitud_iso":"2026-07-13","cumplimiento_iso":"2027-01-04"},{"id":"F53","fila":53,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"EL SALADO","solicitante":"GUARROCHENA","descripcion":"DRAGA: SENSOR INCLINOMETRO Y SIST DE POSICION DE CARRO","pedido_compra":null,"estado":"DETENIDO","responsable":"Gonzalo Beron","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F54","fila":54,"ot_equipo":"","ot_servicio":"","prioridad":"SIN ASIGNAR","obra":"CENTRAL MARTINEZ","solicitante":"ALEJANDRO FERNANDEZ","descripcion":"MODIFICIACION ELECTRICA DE SECTORES OFICINA MARTINEZ","pedido_compra":null,"estado":"LISTO","responsable":"Zotelo Gastón","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null},{"id":"F55","fila":55,"ot_equipo":"","ot_servicio":"","prioridad":"ALTA","obra":"RP7 NEUQUEN","solicitante":"JOSE LUIS REINA","descripcion":"ELABORACION DE CABINA CIRCUITO DE TRITURACION","pedido_compra":null,"estado":"EN CURSO","responsable":"Zotelo Gastón","fecha_solicitud":"01/09/2026","fecha_cumplimiento":"05/10/2026","observaciones":null,"solicitud_iso":"2026-09-01","cumplimiento_iso":"2026-10-05"},{"id":"F56","fila":56,"ot_equipo":"","ot_servicio":"","prioridad":"ALTA","obra":"BASE RODRIGUEZ","solicitante":"ALEJANDRO FERNANDEZ","descripcion":"ILUMINACION DE NAVE SUMINISTRO","pedido_compra":null,"estado":"EN CURSO","responsable":"Zotelo Gastón","fecha_solicitud":"01/09/2026","fecha_cumplimiento":"23/10/2026","observaciones":null,"solicitud_iso":"2026-09-01","cumplimiento_iso":"2026-10-23"},{"id":"F57","fila":57,"ot_equipo":"","ot_servicio":"","prioridad":"ALTA","obra":"RP7 NEUQUEN","solicitante":"JUAN ARAOZ","descripcion":"TANQUE DE EMULSION","pedido_compra":null,"estado":"EN CURSO","responsable":"Manuel Ferraro","fecha_solicitud":"08/09/2026","fecha_cumplimiento":"28/10/2026","observaciones":null,"solicitud_iso":"2026-09-08","cumplimiento_iso":"2026-10-28"},{"id":"F58","fila":58,"ot_equipo":"","ot_servicio":"","prioridad":"ALTA","obra":"RP7 NEUQUEN","solicitante":"JUAN CABUTTI","descripcion":"INSTALACION ELECTRICA OBRADOR","pedido_compra":null,"estado":"EN CURSO","responsable":"Pablo Acosta","fecha_solicitud":"27/07/2026","fecha_cumplimiento":"13/09/2026","observaciones":null,"solicitud_iso":"2026-07-27","cumplimiento_iso":"2026-09-13"},{"id":"F59","fila":59,"ot_equipo":"","ot_servicio":"","prioridad":"ALTA","obra":"RP7 NEUQUEN","solicitante":"JUAN CABUTTI","descripcion":"BOMBA SUMINISTRO DE AGUA","pedido_compra":null,"estado":"EN CURSO","responsable":"Pablo Acosta","fecha_solicitud":"10/08/2026","fecha_cumplimiento":"04/09/2026","observaciones":null,"solicitud_iso":"2026-08-10","cumplimiento_iso":"2026-09-04"},{"id":"F60","fila":60,"ot_equipo":"","ot_servicio":"","prioridad":"ALTA","obra":"ANILLO PAMPA","solicitante":"DAMIAN PIPAROLA","descripcion":"INSTALACION DE DOSIFICADOR DE ADITIVOS EN 18-2330","pedido_compra":null,"estado":"EN CURSO","responsable":"Pablo Saiquita","fecha_solicitud":"08/09/2026","fecha_cumplimiento":"19/09/2026","observaciones":null,"solicitud_iso":"2026-09-08","cumplimiento_iso":"2026-09-19"},{"id":"F61","fila":61,"ot_equipo":"","ot_servicio":"","prioridad":"ALTA","obra":"ANILLO PAMPA","solicitante":"CARLOS DEZOTTI","descripcion":"VINCULACION DE FINALES DE CARRERA EN TOLVAS DE EXTRACCION","pedido_compra":null,"estado":"EN CURSO","responsable":"Manuel Ferraro","fecha_solicitud":"24/08/2026","fecha_cumplimiento":"26/09/2026","observaciones":null,"solicitud_iso":"2026-08-24","cumplimiento_iso":"2026-09-26"},{"id":"F62","fila":62,"ot_equipo":"","ot_servicio":"","prioridad":"MEDIA","obra":"BASE RODRIGUEZ","solicitante":"ALEJANDRO FERNANDEZ","descripcion":"SISTEMA DE MONITOREO NAVE SUMINISTRO","pedido_compra":null,"estado":"NO INICIADO","responsable":"Servitá Edgar","fecha_solicitud":null,"fecha_cumplimiento":null,"observaciones":null,"solicitud_iso":null,"cumplimiento_iso":null}];
 const ESTADOS = ['NO INICIADO','EN CURSO','DETENIDO','LISTO'];
 const PRIOS = ['ALTA','MEDIA','BAJA','SIN ASIGNAR'];
-const CLS = {'NO INICIADO':'t-no','EN CURSO':'t-curso','DETENIDO':'t-det','LISTO':'t-listo'};
-const COLOR = {'NO INICIADO':'var(--st-no)','EN CURSO':'var(--st-curso)','DETENIDO':'var(--st-det)','LISTO':'var(--st-listo)'};
+const CLS = {'PAPELERA':'t-pap','NO INICIADO':'t-no','EN CURSO':'t-curso','DETENIDO':'t-det','LISTO':'t-listo'};
+const COLOR = {'PAPELERA':'var(--st-pap)','NO INICIADO':'var(--st-no)','EN CURSO':'var(--st-curso)','DETENIDO':'var(--st-det)','LISTO':'var(--st-listo)'};
 const CAMPOS = ['ot_equipo','ot_servicio','estado','prioridad','cumplimiento_iso','descripcion','obra','solicitante','responsable','pedido_compra','observaciones','solicitud_iso'];
 const colDe = (k) => planilla && (k === 'solicitud_iso' ? (planilla.cols.fecha_solicitud || planilla.cols.fecha_solicitud2) : planilla.cols[k === 'cumplimiento_iso' ? 'fecha_cumplimiento' : k]);
 const URL_OT_EQUIPO = (ot) => 'https://keopsng.chediack.com.ar/OrdenTrabajoTaller/Editar/' + encodeURIComponent(String(ot).trim());
@@ -4479,7 +4510,9 @@ function escribirCelda(xml, fila, L, valor, opt) {
 }
 
 // ---------- Estado de trabajo ----------
-function actuales() {
+// Todas las tareas (incluida la papelera); actuales() deja afuera la papelera y las borradas
+function actuales() { return actualesTodo().filter((t) => t.descripcion && t.estado !== 'PAPELERA'); }
+function actualesTodo() {
   return base.map((t) => {
     const c = pend[t.id];
     const r = c ? {...t, ...Object.fromEntries(CAMPOS.filter((k) => k in c).map((k) => [k, c[k]])), pendiente: true} : {...t, pendiente: false};
@@ -4554,11 +4587,12 @@ function render() {
   const rank = (p) => { const i = PRIOS.indexOf(p); return i < 0 ? 9 : i; };
   document.querySelectorAll('.ch-col').forEach((col) => {
     const estado = col.dataset.col, box = col.querySelector('.ch-cards');
-    const list = rows.filter((t) => t.estado === estado).sort((a, b) =>
+    const list = (estado === 'PAPELERA' ? papRows() : rows).filter((t) => t.estado === estado).sort((a, b) =>
       rank(a.prioridad) - rank(b.prioridad) || (b.vencida - a.vencida) ||
       (a.cumplimiento_iso || '9999').localeCompare(b.cumplimiento_iso || '9999') || a.fila - b.fila);
     col.querySelector('.ch-cnt').textContent = list.length;
     box.replaceChildren();
+    if (estado === 'PAPELERA') { box.append(papConfig(list)); if (!list.length) { box.append(el('p', 'ch-empty', 'La papelera está vacía. Arrastrá acá las tareas que no quieras tener en cuenta.')); return; } for (const t of list) box.append(tarjetaPap(t)); return; }
     if (!list.length) { box.append(el('p', 'ch-empty', 'Sin tareas con estos filtros.')); return; }
     for (const t of list) box.append(tarjeta(t));
   });
@@ -4566,6 +4600,78 @@ function render() {
   lineaTiempo(rows);
   calendario(rows);
 }
+// ---------- Papelera: tareas descartadas (ESTADO = PAPELERA) y su secuencia de borrado ----------
+const PAP_KEY = 'chediack_papelera_v1', PAP_CFG = 'chediack_papelera_cfg_v1';
+let PAPT = {}, PAPC = {dias: 0};   // PAPT[id] = {t: fecha en que entró (ms), prev: estado anterior}; PAPC.dias: 0 = nunca
+try { PAPT = JSON.parse(localStorage.getItem(PAP_KEY) || '{}') || {}; } catch (e) {}
+try { PAPC = Object.assign(PAPC, JSON.parse(localStorage.getItem(PAP_CFG) || '{}')); } catch (e) {}
+const papGuardar = () => { try { localStorage.setItem(PAP_KEY, JSON.stringify(PAPT)); localStorage.setItem(PAP_CFG, JSON.stringify(PAPC)); } catch (e) {} };
+function papRows() {
+  const L = filtrar(actualesTodo()).filter((t) => t.descripcion && t.estado === 'PAPELERA');
+  // fecha de entrada: se anota la primera vez que se ve cada tarea en la papelera
+  const ids = new Set(actualesTodo().filter((t) => t.estado === 'PAPELERA').map((t) => String(t.id)));
+  let cambio = false;
+  ids.forEach((id) => { if (!PAPT[id]) { PAPT[id] = {t: Date.now(), prev: 'NO INICIADO'}; cambio = true; } });
+  Object.keys(PAPT).forEach((id) => { if (!ids.has(id)) { delete PAPT[id]; cambio = true; } });
+  if (cambio) papGuardar();
+  return L;
+}
+const PAP_OPC = [[0, 'Nunca (borrado manual)'], [1, 'Después de 1 día'], [3, 'Después de 3 días'], [7, 'Después de 7 días'], [15, 'Después de 15 días'], [30, 'Después de 30 días'], [60, 'Después de 60 días']];
+const papVence = (id) => PAPC.dias > 0 && PAPT[id] ? PAPT[id].t + PAPC.dias * 864e5 : null;
+const fmtDia = (ms) => { const d = new Date(ms); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear(); };
+function papConfig(list) {
+  const box = el('div', 'pap-cfg');
+  const lab = el('label', null, 'Borrado automático');
+  const s = el('select'); s.setAttribute('aria-label', 'Secuencia de borrado de la papelera');
+  PAP_OPC.forEach(([v, t]) => s.append(new Option(t, String(v)))); s.value = String(PAPC.dias || 0);
+  s.onchange = () => { PAPC.dias = +s.value; papGuardar(); papAuto(); render(); };
+  lab.append(s); box.append(lab);
+  box.append(el('p', null, PAPC.dias ? `Cada tarea se borra de la planilla ${PAPC.dias === 1 ? '1 día' : PAPC.dias + ' días'} después de entrar a la papelera.` : 'Las tareas quedan en la papelera hasta que las borres a mano.'));
+  const v = el('button', 'pap-vac', `Vaciar papelera${list.length ? ' (' + list.length + ')' : ''}`); v.type = 'button'; v.disabled = !list.length;
+  v.onclick = () => { if (confirm(`¿Borrar definitivamente ${list.length === 1 ? 'la tarea' : 'las ' + list.length + ' tareas'} de la papelera? Se vacían sus filas en la planilla y no se puede deshacer.`)) papBorrar(list); };
+  box.append(v);
+  return box;
+}
+function tarjetaPap(t) {
+  const c = tarjeta(t); c.classList.add('en-pap');
+  const pie = el('div', 'pap-pie'), p = PAPT[String(t.id)], vto = papVence(String(t.id));
+  const q = el('span', 'pap-cuando', p ? 'En la papelera desde el ' + fmtDia(p.t) : 'En la papelera');
+  if (vto) { q.append(' · se borra el '); q.append(el('b', null, fmtDia(vto))); }
+  const r = el('button', 'pap-res', 'Restaurar'); r.type = 'button'; r.title = 'Volver a ' + cap((p && p.prev) || 'NO INICIADO');
+  r.onclick = (e) => { e.stopPropagation(); setCambio(t, {estado: (p && p.prev && p.prev !== 'PAPELERA') ? p.prev : 'NO INICIADO'}); };
+  const d = el('button', 'pap-del', 'Borrar'); d.type = 'button'; d.title = 'Borrar definitivamente de la planilla';
+  d.onclick = (e) => { e.stopPropagation(); if (confirm('¿Borrar definitivamente «' + t.descripcion + '»? Se vacía su fila en la planilla y no se puede deshacer.')) papBorrar([t]); };
+  pie.append(q, r, d); c.append(pie);
+  return c;
+}
+// Borrado definitivo: la tarea nueva se descarta; la que está en la planilla se vacía (fila libre)
+const PAP_VACIA = {descripcion: '', obra: '', solicitante: '', responsable: '', pedido_compra: '', observaciones: '', solicitud_iso: null, cumplimiento_iso: null, ot_equipo: '', ot_servicio: '', prioridad: 'SIN ASIGNAR', estado: ''};
+function papBorrar(list, auto) {
+  let n = 0;
+  for (const t of list) {
+    if (t.nueva) { nuevas = nuevas.filter((x) => x.id !== t.id); guardarPend(); }
+    else setCambio(t, {...PAP_VACIA});
+    delete PAPT[String(t.id)]; n++;
+  }
+  papGuardar(); render();
+  if (n) { toast(`${auto ? 'Borrado automático: ' : ''}${n === 1 ? '1 tarea borrada' : n + ' tareas borradas'} de la papelera.`); try { if (scriptUrl()) autoGuardar(); } catch (e) {} }
+}
+// Secuencia de borrado: revisa al abrir, cada hora y cuando cambia la configuración (solo con la planilla de Drive cargada)
+function papAuto() {
+  if (!PAPC.dias || !planilla) return;
+  const ahora = Date.now(), L = actualesTodo().filter((t) => t.descripcion && t.estado === 'PAPELERA' && papVence(String(t.id)) && papVence(String(t.id)) <= ahora);
+  if (L.length) papBorrar(L, true);
+}
+// Se anota el estado anterior al mandar una tarea a la papelera (para «Restaurar»)
+const _setCambioPap = setCambio;
+setCambio = function (t, cambios) {
+  if (cambios && cambios.estado === 'PAPELERA' && t.estado !== 'PAPELERA') { PAPT[String(t.id)] = {t: Date.now(), prev: t.estado || 'NO INICIADO'}; papGuardar(); }
+  if (cambios && cambios.estado && cambios.estado !== 'PAPELERA') { delete PAPT[String(t.id)]; papGuardar(); }
+  return _setCambioPap.apply(this, arguments);
+};
+setTimeout(() => { try { papAuto(); } catch (e) {} }, 8000);
+setInterval(() => { try { papAuto(); } catch (e) {} }, 3600000);
+
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function badge(cls, text, dot) { const b = el('span', 'badge ' + cls); if (dot) b.append(el('i')); b.append(el('span', null, text)); return b; }
 
@@ -4606,7 +4712,7 @@ function tarjeta(t) {
     l.append(i); links.append(l); }
   const ed = el('div', 'edit');
   const sE = el('select'); sE.setAttribute('aria-label', 'Cambiar estado');
-  ESTADOS.forEach((e) => sE.append(new Option(cap(e), e))); sE.value = t.estado;
+  ESTADOS.forEach((e) => sE.append(new Option(cap(e), e))); if (t.estado === 'PAPELERA') sE.append(new Option('Papelera', 'PAPELERA')); sE.value = t.estado;
   const sP = el('select'); sP.setAttribute('aria-label', 'Cambiar prioridad');
   PRIOS.forEach((p) => sP.append(new Option(p === 'SIN ASIGNAR' ? 'Sin prioridad' : cap(p), p))); sP.value = t.prioridad;
   sE.onchange = () => setCambio(t, {estado: sE.value}); sP.onchange = () => setCambio(t, {prioridad: sP.value});
@@ -5040,7 +5146,7 @@ document.addEventListener('pointerdown', (ev) => {
   if (ev.target.closest('input,select,textarea,a,button,summary,label')) return;
   const viaGrip = !!ev.target.closest('.grip');
   if (ev.pointerType !== 'mouse' && !viaGrip) return;          // en pantallas táctiles se arrastra desde el ícono ⠿
-  const t = actuales().find((x) => x.id === card.dataset.id); if (!t) return;
+  const t = actualesTodo().find((x) => x.id === card.dataset.id); if (!t) return;
   drag = {card, t, x0: ev.clientX, y0: ev.clientY, x: ev.clientX, y: ev.clientY, activo: false};
   if (viaGrip) ev.preventDefault();
 });
@@ -5405,7 +5511,15 @@ sincronizarDrive(false); programarDrive();
   const c=document.getElementById('cal-vac');if(c){c.checked=CAL_VAC;c.onchange=()=>{CAL_VAC=c.checked;try{localStorage.setItem('chediack_cal_vacaciones',CAL_VAC?'1':'0');}catch(e){}calendario(filtrar(actuales()));};}
   vacBadge();try{calendario(filtrar(actuales()));}catch(e){}
 })();
-@@SC@@script><script>(function(){
+@@SC@@script><script>(function () {
+  const KEY = 'chediack_tablero_papelera_abierta', board = document.querySelector('section.ch-board'), col = board && board.querySelector('.ch-col.t-pap'), tg = document.getElementById('pap-tg');
+  if (!board || !col || !tg) return;
+  const set = (open) => { board.classList.toggle('pap-off', !open); tg.setAttribute('aria-expanded', open ? 'true' : 'false'); tg.title = open ? 'Ocultar la papelera' : 'Mostrar la papelera'; try { localStorage.setItem(KEY, open ? '1' : '0'); } catch (e) {} };
+  let open = false; try { open = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  set(open);
+  tg.addEventListener('click', (e) => { e.stopPropagation(); set(board.classList.contains('pap-off')); });
+  col.addEventListener('click', (e) => { if (board.classList.contains('pap-off') && !e.target.closest('.ch-card')) set(true); });
+})();@@SC@@script><script>(function(){
 if(window.__abrirEditorTarea)return;
 var css=".tked{border:1px solid var(--line,#E1E8ED);border-radius:16px;padding:0;background:var(--surface,#fff);color:var(--fg,#13242E);box-shadow:0 20px 60px rgba(0,0,0,.3);width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 24px);font-family:var(--font,inherit)}"+
 ".tked::backdrop{background:rgba(12,26,34,.55)}.tked form{display:flex;flex-direction:column;gap:14px;padding:20px 22px}"+
@@ -5435,7 +5549,7 @@ window.__abrirEditorTarea=function(t,L,aplicar){
    '<label>Solicitante<input name="solicitante" list="ted-solic" maxlength="80" value="'+E(t.solicitante)+'"></label>'+
    '<label>Responsable<select name="responsable"><option value="">Sin asignar</option>'+pers.map(function(p){return '<option value="'+E(p)+'"'+(p===r?' selected':'')+'>'+E(p)+'</option>';}).join('')+'</select></label>'+
    '<label>Prioridad<select name="prioridad">'+opt(PRI,t.prioridad||'SIN ASIGNAR')+'</select></label>'+
-   '<label>Estado<select name="estado">'+opt(EST,t.estado||'NO INICIADO')+'</select></label>'+
+   '<label>Estado<select name="estado">'+opt(t.estado==='PAPELERA'?EST.concat([['PAPELERA','Papelera']]):EST,t.estado||'NO INICIADO')+'</select></label>'+
    '<label>Pedido de compra<input name="pedido_compra" maxlength="40" value="'+E(t.pedido_compra)+'"></label>'+
    '<label>Fecha de solicitud<input name="solicitud_iso" type="date" value="'+E(t.solicitud_iso)+'"></label>'+
    '<label>Fecha de cumplimiento<input name="cumplimiento_iso" type="date" value="'+E(t.cumplimiento_iso)+'"></label>'+
@@ -5465,7 +5579,7 @@ window.__abrirEditorTarea=function(t,L,aplicar){
 
 function listasEditar() { const lista = (k) => [...new Set(actuales().map((t) => t[k]).filter((v) => v && !/^Sin /.test(v)))].sort((a, b) => a.localeCompare(b));
   return {obras: lista('obra'), solicitantes: lista('solicitante'), personal: [...new Set([...((planilla && planilla.personal) || []), ...lista('responsable')])].sort((a, b) => a.localeCompare(b))}; }
-function abrirEditar(id) { const t = actuales().find((x) => String(x.id) === String(id)); if (!t) return;
+function abrirEditar(id) { const t = actualesTodo().find((x) => String(x.id) === String(id)); if (!t) return;
   window.__abrirEditorTarea(t, listasEditar(), (p) => window.__tkEdit(t.id, p)); }
 window.__tkListas = listasEditar;
 window.__tkGet = (id) => { const t = actuales().find((x) => String(x.id) === String(id)); return t ? {...t} : null; };
@@ -5475,7 +5589,7 @@ window.__tkGet = (id) => { const t = actuales().find((x) => String(x.id) === Str
     parent.postMessage({__seg:'tk',data:{estados:ESTADOS,prios:PRIOS,order:order(),tasks:L.map(t=>({id:t.id,descripcion:t.descripcion,estado:t.estado,prioridad:t.prioridad,responsable:t.responsable,obra:t.obra,
       solicitante:t.solicitante,fecha_solicitud:t.fecha_solicitud,fecha_cumplimiento:t.fecha_cumplimiento,cumplimiento_iso:t.cumplimiento_iso||'',pedido_compra:t.pedido_compra,fila:t.fila,observaciones:t.observaciones,
       ot:t.ot,ot_equipo:t.ot_equipo,ot_servicio:t.ot_servicio,nueva:!!t.nueva,pendiente:!!t.pendiente,descargado:!!(pend[t.id]&&pend[t.id].descargado),vencida:!!t.vencida}))}},'*');}catch(e){}},120);};
-  window.__tkEdit=function(id,patch,viaDrag){const t=actuales().find(x=>String(x.id)===String(id));if(!t)return false;
+  window.__tkEdit=function(id,patch,viaDrag){const t=actualesTodo().find(x=>String(x.id)===String(id));if(!t)return false;
     if('cumplimiento_iso' in patch&&t.nueva)patch.fecha_cumplimiento=isoAFecha(patch.cumplimiento_iso||null);
     if('solicitud_iso' in patch&&t.nueva)patch.fecha_solicitud=isoAFecha(patch.solicitud_iso||null);
     setCambio(t,patch);
